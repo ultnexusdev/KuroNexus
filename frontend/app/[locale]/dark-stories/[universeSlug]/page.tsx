@@ -8,6 +8,7 @@ import { fetchUniverseBySlug } from "@/lib/api/universes";
 import { fetchWikiEntries } from "@/lib/api/wiki";
 import { getBookSeries } from "@/lib/api/books";
 import { bookSeriesSlugFor } from "@/lib/universes/book-series";
+import { WHEEL_OF_TIME_ATLAS_URL } from "@/lib/universes/wheel-of-time-atlas";
 import type { WikiEntrySummary, WikiUniverse } from "@/lib/api/types";
 import { ContentCard } from "@/components/ContentCard";
 import { WikiSection } from "@/components/wiki/WikiSection";
@@ -140,6 +141,31 @@ export default async function UniverseDetailPage({
         {universe.description ? (
           <p className={styles.description}>{universe.description}</p>
         ) : null}
+
+        {universeSlug === "zaman-carki" && (
+          <section className={styles.atlas} aria-labelledby="wheel-of-time-atlas">
+            <h2 className={styles.sectionLabel} id="wheel-of-time-atlas">
+              {t("wheelOfTimeAtlas.title")}
+            </h2>
+            <p className={styles.sectionNote}>
+              <a
+                className={`${styles.sectionLink} ${styles.atlasLink}`}
+                href={WHEEL_OF_TIME_ATLAS_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {t("wheelOfTimeAtlas.openInNewTab")}
+              </a>
+            </p>
+            <iframe
+              className={styles.atlasFrame}
+              src="/api/zaman-carki-atlasi"
+              title={t("wheelOfTimeAtlas.title")}
+              loading="lazy"
+              allowFullScreen
+            />
+          </section>
+        )}
 
         {universe.stories.length === 0 ? (
           <p className={styles.empty}>{t("empty")}</p>

@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
+import { WHEEL_OF_TIME_ATLAS_URL } from "./lib/universes/wheel-of-time-atlas";
 
 const withNextIntl = createNextIntlPlugin("./lib/i18n/request.ts");
 
@@ -271,6 +272,23 @@ const nextConfig: NextConfig = {
        * `'unsafe-eval'` geçmeli.
        */
       { source: "/api/music-player", headers: PLAYER_SECURITY_HEADERS },
+      {
+        source: "/api/zaman-carki-atlasi",
+        headers: [
+          {
+            key: "Content-Security-Policy",
+            value: [
+              "default-src 'none'",
+              "base-uri 'none'",
+              "form-action 'none'",
+              "frame-ancestors 'self'",
+              "style-src 'unsafe-inline'",
+              `frame-src ${new URL(WHEEL_OF_TIME_ATLAS_URL).origin}`,
+            ].join("; "),
+          },
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+        ],
+      },
     ];
   },
 

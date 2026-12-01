@@ -210,11 +210,30 @@
   border-bottom-color: var(--accent);
 }
 
+.atlas {
+  margin-bottom: var(--gap-lg);
+}
+
+.atlasFrame {
+  display: block;
+  width: 100%;
+  height: clamp(38rem, 90svh, 56rem);
+  background: var(--surface);
+  border: 1px solid var(--accent-muted);
+  border-radius: 12px;
+}
+
 /* Geri baglantisi dokunmatikte 44px (kural 2 tabani).
    Muzik ve Temurkan modullerinde 87x22 px olculdu. Yalnizca kaba isaretcide
    buyuyor; fareli ekranda olcu degismiyor. Diger bes kanatta ayni duzeltme
    yapildi. */
 @media (pointer: coarse) {
+  .atlasLink {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--touch-min);
+  }
+
   .back {
     display: inline-flex;
     align-items: center;

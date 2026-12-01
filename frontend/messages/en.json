@@ -117,7 +117,11 @@
     "bookSeries": "Book Series",
     "bookSeriesNote": "{count} volumes of this world in the book archive. Pick one to open its record.",
     "bookSeriesAll": "Go to the series page →",
-    "bookVolume": "Volume {index}"
+    "bookVolume": "Volume {index}",
+    "wheelOfTimeAtlas": {
+      "title": "The Wheel of Time Atlas",
+      "openInNewTab": "Open the atlas in a new tab"
+    }
   },
   "footer": {
     "about": "A personal culture archive where every passion left in shadow has a room of its own.",

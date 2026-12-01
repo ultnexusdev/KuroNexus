@@ -27,24 +27,26 @@ export function spreadPins(points, width, height) {
 }
 
 export class AtlasMap {
-  constructor({ viewport, image, markers, loading, zoomIn, zoomOut, onChoose }) {
+  constructor({ viewport, image, markers, loading, zoomIn, zoomOut, onChoose, embedded, signal }) {
     Object.assign(this, { viewport, image, markers, loading, zoomIn, zoomOut, onChoose });
     this.center = { x: mapSize.width / 2, y: mapSize.height / 2 };
     this.zoom = 1;
     this.pointers = new Map();
     this.elements = [];
 
-    new ResizeObserver(() => {
+    const observer = new ResizeObserver(() => {
       this.draw();
       if (!this.detailReady && this.baseScale > this.overviewScale) this.loadOriginal();
-    }).observe(viewport);
+    });
+    observer.observe(viewport);
+    signal?.addEventListener('abort', () => observer.disconnect(), { once: true });
     viewport.addEventListener('pointerdown', event => this.pointerDown(event));
     viewport.addEventListener('pointermove', event => this.pointerMove(event));
     for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) {
       viewport.addEventListener(type, event => this.pointerEnd(event));
     }
     viewport.addEventListener('wheel', event => {
-      if (document.activeElement !== viewport && !event.ctrlKey) return;
+      if (!event.ctrlKey && (embedded || document.activeElement !== viewport)) return;
       event.preventDefault();
       this.zoomBy(Math.exp(-limit(event.deltaY, -150, 150) / 340), this.localPoint(event));
     }, { passive: false });

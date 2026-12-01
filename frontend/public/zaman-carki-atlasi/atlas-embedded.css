@@ -1,0 +1,50 @@
+:host {
+  display: block;
+  min-width: 0;
+  color: var(--text);
+  font-family: system-ui, sans-serif;
+}
+
+.masthead { background: transparent; border: 0; }
+.masthead-inner { width: 100%; justify-content: flex-end; min-height: 0; }
+.quiet-button, .map-controls button, .select-wrap select, .search-wrap input, .map-fit {
+  min-height: 44px;
+}
+
+.atlas { width: 100%; padding: .75rem 0 0; }
+#book-title { font: 400 clamp(1.7rem, 3vw, 3rem)/1.1 var(--serif); margin-bottom: 1rem; }
+.reading-bar { background: var(--panel); padding: .85rem; gap: .75rem; }
+.select-field:first-child, .select-field:nth-child(2) { flex: 1 1 17rem; }
+.select-wrap select { text-overflow: ellipsis; }
+.workspace { align-items: start; gap: clamp(.65rem, 2vw, 1.5rem); }
+.map-card, .character-panel { background: var(--panel); }
+.map-viewport { min-height: 19rem; max-height: min(68svh, 46rem); touch-action: pan-y; }
+.map-card:fullscreen .map-viewport, .map-card.is-expanded .map-viewport {
+  max-height: none;
+  touch-action: none;
+}
+.map-card.is-expanded { z-index: 1000; }
+.character-content, .character-content:has(.illustrated) {
+  flex: none;
+  min-height: 0;
+  max-height: none;
+  overflow: visible;
+}
+.more-characters summary {
+  min-height: 44px;
+  padding: .8rem .3rem;
+  color: var(--gold);
+  cursor: pointer;
+}
+.person-row-button, .row-select { min-height: 44px; }
+.page-footer { color: var(--muted); }
+.dialog-heading .icon-button { min-width: 44px; min-height: 44px; }
+dialog { position: fixed; inset: 0; margin: auto; }
+
+@media (max-width: 950px) {
+  .workspace { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 620px) {
+  .reading-bar { padding: .65rem; }
+  .map-viewport { min-height: 17rem; }
+}

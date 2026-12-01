@@ -120,6 +120,11 @@
     "bookVolume": "Volume {index}",
     "wheelOfTimeAtlas": {
       "title": "The Wheel of Time Atlas",
+      "pageNavigation": "Page sections",
+      "explore": "Explore the atlas",
+      "guide": "Choose a book and chapter to follow characters across the Westlands.",
+      "loading": "Loading the atlas…",
+      "unavailable": "The atlas could not load. Use the link to open it in a new tab.",
       "openInNewTab": "Open the atlas in a new tab"
     }
   },

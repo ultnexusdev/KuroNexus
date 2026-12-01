@@ -17,6 +17,8 @@ import {
   CornerFiligree,
   RunicMargin,
 } from "@/components/kadim/CodexOrnaments";
+import { WheelOfTimeAtlas } from "@/components/universes/WheelOfTimeAtlas";
+import wheelStyles from "@/components/universes/WheelOfTime.module.css";
 import { shareCard } from "@/lib/seo";
 import styles from "./page.module.css";
 
@@ -56,7 +58,9 @@ export async function generateMetadata({
           title,
           locale,
           path: `/dark-stories/${universeSlug}`,
-          image: universe.coverImage ? apiUrl(universe.coverImage) : undefined,
+          image: universeSlug === "zaman-carki"
+            ? "/zaman-carki-atlasi/assets/westlands-hero.webp"
+            : universe.coverImage ? apiUrl(universe.coverImage) : undefined,
         })
       : {}),
   };
@@ -90,10 +94,34 @@ export default async function UniverseDetailPage({
   });
 
   const title = universe.name.toLocaleUpperCase(locale);
+  const hasAtlas = universeSlug === "zaman-carki";
+  const hasBooks = bookSeries && bookSeries.books.length > 0;
 
   return (
-    <div data-category="kadim-dunyalar" className={styles.wing}>
-      {universe.coverImage ? (
+    <div data-category="kadim-dunyalar" className={hasAtlas ? `${styles.wing} ${wheelStyles.world}` : styles.wing}>
+      {hasAtlas ? (
+        <header className={wheelStyles.hero}>
+          <div className={wheelStyles.heroArtwork}>
+            <Image
+              src="/zaman-carki-atlasi/assets/westlands-hero.webp"
+              alt=""
+              fill
+              priority
+              sizes="100vw"
+              className={wheelStyles.heroImage}
+            />
+          </div>
+          <div className={wheelStyles.heroContent}>
+            <Link href="/dark-stories" className={wheelStyles.back}>{t("backToList")}</Link>
+            <h1 className={wheelStyles.title}>{universe.name}</h1>
+            {universe.description && <p className={wheelStyles.description}>{universe.description}</p>}
+            <nav className={wheelStyles.actions} aria-label={t("wheelOfTimeAtlas.pageNavigation")}>
+              <a className={wheelStyles.primary} href="#wheel-of-time-atlas">{t("wheelOfTimeAtlas.explore")}</a>
+              {hasBooks && <a className={wheelStyles.secondary} href="#wheel-of-time-books">{t("bookSeries")}</a>}
+            </nav>
+          </div>
+        </header>
+      ) : universe.coverImage ? (
         <header className={styles.hero}>
           <Image
             src={apiUrl(universe.coverImage)}
@@ -130,7 +158,23 @@ export default async function UniverseDetailPage({
         </header>
       )}
 
-      <section className={styles.codex}>
+      {hasAtlas && (
+        <section className={wheelStyles.atlas} aria-labelledby="wheel-of-time-atlas">
+          <div className={wheelStyles.atlasHeading}>
+            <div>
+              <h2 id="wheel-of-time-atlas">{t("wheelOfTimeAtlas.title")}</h2>
+              <p>{t("wheelOfTimeAtlas.guide")}</p>
+            </div>
+            <a className={wheelStyles.secondary} href={WHEEL_OF_TIME_ATLAS_PATH}
+              target="_blank" rel="noopener noreferrer">
+              {t("wheelOfTimeAtlas.openInNewTab")}
+            </a>
+          </div>
+          <WheelOfTimeAtlas loading={t("wheelOfTimeAtlas.loading")} unavailable={t("wheelOfTimeAtlas.unavailable")} />
+        </section>
+      )}
+
+      <section className={hasAtlas ? `${styles.codex} ${wheelStyles.library}` : styles.codex}>
         <RunicMargin side="left" />
         <RunicMargin side="right" />
         <CornerFiligree corner="tl" />
@@ -138,34 +182,9 @@ export default async function UniverseDetailPage({
         <CornerFiligree corner="bl" />
         <CornerFiligree corner="br" />
 
-        {universe.description ? (
+        {!hasAtlas && universe.description ? (
           <p className={styles.description}>{universe.description}</p>
         ) : null}
-
-        {universeSlug === "zaman-carki" && (
-          <section className={styles.atlas} aria-labelledby="wheel-of-time-atlas">
-            <h2 className={styles.sectionLabel} id="wheel-of-time-atlas">
-              {t("wheelOfTimeAtlas.title")}
-            </h2>
-            <p className={styles.sectionNote}>
-              <a
-                className={`${styles.sectionLink} ${styles.atlasLink}`}
-                href={WHEEL_OF_TIME_ATLAS_PATH}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {t("wheelOfTimeAtlas.openInNewTab")}
-              </a>
-            </p>
-            <iframe
-              className={styles.atlasFrame}
-              src={WHEEL_OF_TIME_ATLAS_PATH}
-              title={t("wheelOfTimeAtlas.title")}
-              loading="lazy"
-              allowFullScreen
-            />
-          </section>
-        )}
 
         {universe.stories.length === 0 ? (
           <p className={styles.empty}>{t("empty")}</p>
@@ -197,9 +216,9 @@ export default async function UniverseDetailPage({
         {/* Kitap serisi — kanadın kendi dokusuyla: CodexCard, altın ❖ işareti,
             Cinzel başlık. Kart kitap sayfasına açılıyor, yani tıklanan cildin
             mevcut künyesi görünüyor. */}
-        {bookSeries && bookSeries.books.length > 0 ? (
+        {hasBooks ? (
           <>
-            <h2 className={styles.sectionLabel}>{t("bookSeries")}</h2>
+            <h2 className={styles.sectionLabel} id={hasAtlas ? "wheel-of-time-books" : undefined}>{t("bookSeries")}</h2>
             <p className={styles.sectionNote}>
               {t("bookSeriesNote", { count: bookSeries.count })}{" "}
               <Link

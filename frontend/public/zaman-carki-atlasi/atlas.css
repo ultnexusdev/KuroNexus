@@ -1,4 +1,4 @@
-:root {
+:root, :host {
   color-scheme: dark;
   --background: #121714;
   --panel: #1a211c;

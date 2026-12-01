@@ -120,6 +120,11 @@
     "bookVolume": "{index}. cilt",
     "wheelOfTimeAtlas": {
       "title": "Zaman Çarkı Atlası",
+      "pageNavigation": "Sayfa bölümleri",
+      "explore": "Atlası keşfet",
+      "guide": "Kitap ve bölüm seç, karakterlerin izini Batı Toprakları’nda sür.",
+      "loading": "Atlas yükleniyor…",
+      "unavailable": "Atlas yüklenemedi. Yeni sekme bağlantısından açabilirsin.",
       "openInNewTab": "Atlası yeni sekmede aç"
     }
   },

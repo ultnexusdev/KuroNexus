@@ -11,6 +11,10 @@
 > altında tutuluyor ve KuroNexus dağıtımıyla sunuluyor. Her iki giriş
 > `/zaman-carki-atlasi/index.html` adresini kullanıyor. İçe aktarılan Sites kaynak
 > sürümü `f108e997efc273fcf6bf76f01826b4dd0c46321c`.
+>
+> Evren sayfası geniş bir panorama ve sayfa boyunca akan Atlas düzeni
+> kullanıyor. Atlas, mevcut statik uygulamadan yalıtılmış bir Shadow DOM
+> içinde başlatılıyor; bağımsız Atlas adresi aynı verileri kullanıyor.
 
 > ✅ **ANİME ARŞİVİ · SİNEMATİK PERDE (28 Ağustos 2026).**
 >

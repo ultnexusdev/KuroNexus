@@ -1,0 +1,131 @@
+.world {
+  --wheel-gutter: clamp(1rem, 3.5vw, 4rem);
+}
+
+.hero {
+  position: relative;
+  display: grid;
+  align-items: end;
+  isolation: isolate;
+  min-height: clamp(28rem, 48vw, 45rem);
+  background: var(--bg);
+  border-bottom: 1px solid var(--accent-muted);
+}
+
+.heroArtwork {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+}
+
+.heroImage {
+  object-fit: cover;
+  object-position: 72% 37%;
+}
+
+.heroArtwork::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, var(--bg) 0%, color-mix(in srgb, var(--bg) 82%, transparent) 24%, transparent 68%),
+    linear-gradient(0deg, var(--bg) 0%, transparent 45%);
+}
+
+.heroContent {
+  padding: clamp(2rem, 5vw, 5rem) var(--wheel-gutter);
+  color: var(--text-primary);
+}
+
+.back, .primary, .secondary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: none;
+  font-family: var(--font-cinzel), Georgia, serif;
+  font-size: .875rem;
+  font-weight: 700;
+}
+
+.back { color: var(--accent); }
+.back:hover, .secondary:hover { color: var(--accent-hover); }
+
+.title {
+  max-width: 12ch;
+  margin: .35rem 0 1rem;
+  font: 600 clamp(3rem, 8vw, 8rem)/.98 var(--font-cinzel), Georgia, serif;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+  text-shadow: 0 2px 24px var(--bg);
+}
+
+.description {
+  max-width: 38rem;
+  margin: 0;
+  color: var(--text-secondary);
+  font: 500 clamp(1.2rem, 2.15vw, 1.5rem)/1.4 var(--font-cormorant), Georgia, serif;
+}
+
+.actions { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1.5rem; }
+
+.primary, .secondary {
+  padding: .5rem .9rem;
+  border: 1px solid var(--accent-muted);
+  border-radius: .4rem;
+  text-align: center;
+}
+
+.primary { color: var(--bg); background: var(--accent); }
+.primary:hover { background: var(--accent-hover); }
+.secondary { color: var(--accent); background: var(--surface); }
+.back:focus-visible, .primary:focus-visible, .secondary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.atlas {
+  width: min(100%, 104rem);
+  margin-inline: auto;
+  padding: clamp(1.75rem, 4vw, 4rem) var(--wheel-gutter) clamp(1.5rem, 4vw, 3rem);
+  background: radial-gradient(ellipse at top left, var(--surface), transparent 32rem);
+  border-bottom: 1px solid var(--accent-muted);
+}
+
+.atlasHeading {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .65rem 1rem;
+}
+
+.atlasHeading h2, .library :global(#wheel-of-time-books) { scroll-margin-top: 6rem; }
+
+.atlasHeading h2 {
+  margin: 0 0 .3rem;
+  color: var(--text-primary);
+  font: 600 clamp(1.45rem, 3.8vw, 3.15rem)/1.12 var(--font-cinzel), Georgia, serif;
+}
+
+.atlasHeading p, .atlasStatus {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.atlasStatus { margin-top: 1rem; }
+
+.library.library {
+  max-width: min(84rem, 100%);
+  padding-inline: var(--wheel-gutter);
+}
+
+@media (max-width: 700px) {
+  .hero { min-height: auto; display: block; }
+  .heroArtwork { position: relative; height: clamp(10rem, 54vw, 21rem); }
+  .heroArtwork::after { background: linear-gradient(0deg, var(--bg), transparent 56%); }
+  .heroImage { object-position: 80% 40%; }
+  .heroContent { padding: 0 var(--wheel-gutter) 1.6rem; margin-top: -1.4rem; }
+  .title { font-size: clamp(2.6rem, 11vw, 4.7rem); }
+}

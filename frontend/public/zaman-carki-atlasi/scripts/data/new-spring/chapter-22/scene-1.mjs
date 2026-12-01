@@ -1,0 +1,28 @@
+export default {
+  title: "Gelenekleri Korumak",
+  place: "nsChachinSunriseBridge",
+  summary: "Kafile köprüden Chachin’e girer. Aesdaishar Sarayı, Lan’ın son gözlemidir.",
+  facts: {
+    "brys": {"bio": "Kandor Kraliçesi Ethenielle’in eşi, Kılıçtaşıyanı ve Lan’ın eski dostu.", "name": "Prens Brys", "aliases": ["Brys"]},
+    "diryk": {"bio": "Brys ile Ethenielle’in ikinci oğlu, Kandor prensi.", "name": "Diryk"},
+    "bulen": {"bio": "Chachin’de Aesdaishar Sarayı’nda Lan’a hizmet eden Malkierli genç.", "name": "Bulen"},
+    "romera": {"bio": "Chachin’de Aesdaishar Sarayı’nın baş hizmetkârı.", "name": "Romera"},
+    "ethenielle": {"bio": "Kandor kraliçesi ve Prens Brys’ın eşi. Chachin’in güneyinde olduğu sarayda aktarılır.", "name": "Kraliçe Ethenielle", "aliases": ["Ethenielle"]},
+    "iselle": {"bio": "Edeyn Arrel’in kızı. Edeyn, Iselle ile Lan’ın evlenmesini ister.", "name": "Iselle Arrel", "aliases": ["Iselle"]},
+  },
+  locations: [
+    ["lan", "nsChachinSunriseBridge", "confirmed"],
+    ["moiraine", "nsChachinSunriseBridge", "confirmed"],
+    ["bukama", "nsChachinSunriseBridge", "confirmed"],
+    ["ryne", "nsChachinSunriseBridge", "confirmed"],
+    ["bukama", "nsChachinPalace", "confirmed"],
+    ["ryne", "nsChachinPalace", "confirmed"],
+    ["romera", "nsChachinPalace", "confirmed"],
+    ["brys", "nsChachinAudienceHall", "confirmed"],
+    ["diryk", "nsChachinAudienceHall", "confirmed"],
+    ["lan", "nsChachinLanQuarters", "confirmed"],
+    ["edeyn", "nsChachinLanQuarters", "confirmed"],
+    ["bulen", "nsChachinLanQuarters", "confirmed"],
+  ],
+  mentions: ["ethenielle", "iselle"],
+};

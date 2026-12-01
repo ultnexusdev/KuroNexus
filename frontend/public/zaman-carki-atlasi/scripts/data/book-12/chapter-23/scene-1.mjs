@@ -1,0 +1,25 @@
+export default {
+  title: "Havada Bir Çarpılma",
+  place: "tellaenRandRooms",
+  summary: "Cadsuane’e verilen emir ile Bandar Eban planı varış oluşturmaz.",
+  facts: {
+    "daigian": {"bio": "Beyaz Ajah mensubu Aes Sedai. Eben Hopwil’i Muhafız olarak bağlamıştı. Tellaen malikânesindeki ölümünü Merise bildirir."},
+  },
+  locations: [
+    ["cadsuane", "tellaenRandRooms", "approximate"],
+    ["merise", "tellaenRandRooms", "approximate"],
+    ["jahar-narishma", "tellaenRandRooms", "approximate"],
+    ["sorilea", "tellaenRandRooms", "approximate"],
+    ["amys", "tellaenRandRooms", "approximate"],
+    ["sarene-nemdahl", "tellaenRandRooms", "approximate"],
+    ["erian", "tellaenRandRooms", "approximate"],
+    ["beldeine", "tellaenRandRooms", "approximate"],
+    ["nynaeve", "tellaenRandRooms", "approximate"],
+    ["min", "tellaenRandRooms", "approximate"],
+    ["rand", "tellaenRandRooms", "approximate"],
+    ["daigian", "tellaenPrison", "reported", "Merise, Daigian’ın gözetim odasında öldürüldüğünü bildirir.", {"retainReport": true}],
+    ["corele-hovian", "tellaenPrison", "reported", "Merise, Corele’in gözetim odasında bulunduğunu söyler."],
+    ["nesune", "tellaenPrison", "reported", "Merise, Nesune’in gözetim odasında bulunduğunu söyler."],
+  ],
+  mentions: [],
+};

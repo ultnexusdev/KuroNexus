@@ -1,0 +1,20 @@
+export default {
+  title: "Bez Çuvalda Bir Haber",
+  place: "ebouDarHarbor",
+  summary: "Tylin ve Suroth Altara turuna çıkar. Mat kaçış hazırlıklarını sürdürür.",
+  facts: {},
+  locations: [
+    ["tylin","ebouDarHarbor"],
+    ["suroth","ebouDarHarbor"],
+    ["mat","ebouDarHarbor"],
+    ["tylin","altaraRoyalTour","confirmed"],
+    ["suroth","altaraRoyalTour","confirmed"],
+    ["mat","ebouDarTarasinPalace"],
+    ["noal","ebouDarTarasinPalace"],
+    ["tuon","ebouDarTarasinPalace"],
+    ["thom","ebouDarTarasinPalace"],
+    ["juilin-sandar","ebouDarTarasinPalace"],
+    ["beslan","ebouDarTarasinPalace"],
+  ],
+  mentions: ["amathera","gholam","teslyn","joline","edesina"],
+};

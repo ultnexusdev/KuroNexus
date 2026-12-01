@@ -1,0 +1,27 @@
+export default {
+  title: "Bir Tüyden Hafif",
+  place: "plainsOfLances",
+  summary: "Lan sınır bölgesindedir ve Jehannah Yolu’ndaki iki kamp ayrı kalır.",
+  facts: {
+    "andere": {"bio": "Lan’ın Sınırboyları yolculuğuna katılan Malkierli savaşçı.", "name": "Andere"},
+    "nazar": {"bio": "Lan’a katılan Malkierli savaşçılardan biri.", "name": "Nazar"},
+    "rakim": {"bio": "Lan’ın Sınırboyları’ndaki kafilesine katılan Malkierli savaşçı.", "name": "Rakim"},
+  },
+  locations: [
+    ["lan", "plainsOfLances", "approximate"],
+    ["bulen", "plainsOfLances", "approximate"],
+    ["andere", "plainsOfLances", "approximate"],
+    ["nazar", "plainsOfLances", "approximate"],
+    ["rakim", "plainsOfLances", "approximate"],
+    ["galad", "whitecloakJehannahCamp", "confirmed"],
+    ["jaret-byar", "whitecloakJehannahCamp", "confirmed"],
+    ["perrin", "perrinMovingCamp", "confirmed"],
+    ["faile", "perrinMovingCamp", "confirmed"],
+    ["alliandre", "perrinMovingCamp", "confirmed"],
+    ["gaul", "perrinMovingCamp", "confirmed"],
+    ["elyas", "perrinMovingCamp", "confirmed"],
+    ["sulin", "perrinMovingCamp", "confirmed"],
+    ["balwer", "perrinMovingCamp", "confirmed"],
+  ],
+  mentions: [],
+};

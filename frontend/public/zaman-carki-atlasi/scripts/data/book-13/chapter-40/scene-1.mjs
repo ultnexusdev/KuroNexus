@@ -1,0 +1,25 @@
+export default {
+  title: "Bir Yapım",
+  place: "whitebridgePerrinCamp",
+  summary: "Perrin’in grubu Beyazköprü’den Jehannah Yolu yakınındaki yükseltiye döner.",
+  facts: {
+    "perrin": {"bio": "İki Nehirli demirci, ta’veren ve kurtkardeş. İki Nehir’in Lordu olmayı kabul eder ve Hopper’ın adını yaşatmak için Mah’alleinir adlı çekici döver."},
+  },
+  locations: [
+    ["perrin", "whitebridgePerrinCamp", "approximate"],
+    ["fager-neald", "whitebridgePerrinCamp", "approximate"],
+    ["elyas", "whitebridgePerrinCamp", "approximate"],
+    ["perrin", "jehannahBattleHeights", "confirmed"],
+    ["faile", "jehannahBattleHeights", "confirmed"],
+    ["alliandre", "jehannahBattleHeights", "confirmed"],
+    ["berelain", "jehannahBattleHeights", "confirmed"],
+    ["fager-neald", "jehannahBattleHeights", "confirmed"],
+    ["gaul", "jehannahBattleHeights", "confirmed"],
+    ["jur-grady", "jehannahBattleHeights", "confirmed"],
+    ["galad", "whitecloakJehannahCamp", "confirmed"],
+    ["dain-bornhald", "whitecloakJehannahCamp", "confirmed"],
+    ["jaret-byar", "whitecloakJehannahCamp", "confirmed"],
+    ["trom", "whitecloakJehannahCamp", "confirmed"],
+  ],
+  mentions: [],
+};

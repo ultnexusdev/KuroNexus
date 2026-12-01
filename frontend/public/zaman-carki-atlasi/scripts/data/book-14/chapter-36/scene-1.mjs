@@ -1,0 +1,25 @@
+export default {
+  title: "Değiştirilemez Şeyler",
+  place: "shayolGhulPit",
+  summary: "Perrin fiziksel Merrilor’a döner. Çukurun içindeki karakterlerin pinleri farklı cephede kalır.",
+  facts: {
+  },
+  locations: [
+    ["nynaeve", "shayolGhulPit", "confirmed"],
+    ["moiraine", "shayolGhulPit", "confirmed"],
+    ["rand", "shayolGhulPit", "confirmed"],
+    ["moridin", "shayolGhulPit", "confirmed"],
+    ["alanna", "shayolGhulPit", "confirmed"],
+    ["almen-bunt", "merrilorField", "approximate"],
+    ["renald-fanwar", "merrilorField", "approximate"],
+    ["haral", "merrilorField", "approximate"],
+    ["perrin", "merrilorField", "approximate"],
+    ["mat", "merrilorDasharCommand", "approximate"],
+    ["egwene", "merrilorDasharCommand", "approximate"],
+    ["gawyn", "merrilorDasharCommand", "approximate"],
+    ["egeanin", "merrilorDasharCommand", "approximate"],
+    ["jur-grady", "merrilorDasharCommand", "approximate"],
+    ["delarn", "merrilorDasharCommand", "approximate"],
+  ],
+  mentions: [],
+};

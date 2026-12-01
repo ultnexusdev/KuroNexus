@@ -1,0 +1,28 @@
+export default {
+  title: "Arad Doman Planı",
+  place: "tellaenManor",
+  summary: "Nynaeve’in son gözlemi Aiel kampındadır. Dobraine’in haberi fiziksel varış sağlamaz.",
+  facts: {
+  },
+  locations: [
+    ["daigian", "tellaenManor", "approximate"],
+    ["nynaeve", "tellaenAielCamp", "approximate"],
+    ["rand", "tellaenAielCamp", "approximate"],
+    ["davram-bashere", "tellaenAielCamp", "approximate"],
+    ["min", "tellaenAielCamp", "approximate"],
+    ["cadsuane", "tellaenAielCamp", "approximate"],
+    ["corele-hovian", "tellaenAielCamp", "approximate"],
+    ["merise", "tellaenAielCamp", "approximate"],
+    ["jahar-narishma", "tellaenAielCamp", "approximate"],
+    ["damer-flinn", "tellaenAielCamp", "approximate"],
+    ["elza-penfell", "tellaenAielCamp", "approximate"],
+    ["rhuarc", "tellaenAielCamp", "approximate"],
+    ["bael", "tellaenAielCamp", "approximate"],
+    ["aviendha", "tellaenAielCamp", "approximate"],
+    ["amys", "tellaenAielCamp", "approximate"],
+    ["bair", "tellaenAielCamp", "approximate"],
+    ["melaine", "tellaenAielCamp", "approximate"],
+    ["dobraine", "bandarEbanCity", "reported", "Bael, Dobraine’in Bandar Eban’da olduğunu bildirir."],
+  ],
+  mentions: [],
+};

@@ -1,0 +1,25 @@
+export default {
+  title: "Işığın Gücü",
+  place: "natrinBarrowRidge",
+  summary: "Rand Bandar Eban’a döner. Graendal’ın akıbeti hakkında yapılan çıkarım fiziksel gözlem sayılmaz.",
+  facts: {
+  },
+  locations: [
+    ["rand", "natrinBarrowRidge", "approximate"],
+    ["min", "natrinBarrowRidge", "approximate"],
+    ["nynaeve", "natrinBarrowRidge", "approximate"],
+    ["ramshalan", "natrinBarrowRidge", "approximate"],
+    ["ramshalan", "natrinBarrowFortress", "confirmed"],
+    ["ramshalan", "natrinBarrowRidge", "approximate"],
+    ["rand", "bandarEbanChadmar", "confirmed"],
+    ["nynaeve", "bandarEbanCadsuaneRooms", "confirmed"],
+    ["min", "bandarEbanCadsuaneRooms", "confirmed"],
+    ["cadsuane", "bandarEbanCadsuaneRooms", "confirmed"],
+    ["merise", "bandarEbanCadsuaneRooms", "confirmed"],
+    ["sorilea", "bandarEbanCadsuaneRooms", "confirmed"],
+    ["amys", "bandarEbanCadsuaneRooms", "confirmed"],
+    ["melaine", "bandarEbanCadsuaneRooms", "confirmed"],
+    ["ramshalan", "natrinBarrowDeparture", "confirmed"],
+  ],
+  mentions: ["graendal"],
+};

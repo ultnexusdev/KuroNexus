@@ -1,0 +1,28 @@
+export default {
+  title: "Kaşıntı",
+  place: "amyrlinAntechamber",
+  summary: "Mektupların ulaştırılması hakkındaki aktarımlar, adı geçenlerin fiziksel pinlerini taşımaz.",
+  facts: {
+    "elyas": {"bio": "Beyaz Kule’deki Muhafızlardan biri.", "name": "Elyas Machera", "aliases": ["Elyas"]},
+    "kerene-nagashi": {"bio": "Yeşil Ajah mensubu Aes Sedai. Karile ve Stepin onun Muhafızlarıdır.", "name": "Kerene Nagashi", "aliases": ["Kerene"]},
+    "karile": {"bio": "Kerene Nagashi’nin Muhafızlarından biri.", "name": "Karile"},
+    "stepin": {"bio": "Kerene Nagashi’nin Muhafızlarından biri.", "name": "Stepin"},
+    "verin": {"bio": "Beyaz Kule’deki Kahverengi Ajah mensubu Aes Sedai.", "name": "Verin Mathwin", "aliases": ["Verin"]},
+    "aeldra-najaf": {"bio": "Tamra Ospenya’nın Gitara’dan sonra seçtiği Vakayiname Muhafızı.", "name": "Aeldra Najaf", "aliases": ["Aeldra"]},
+    "valera-gorovni": {"bio": "Beyaz Kule’deki Kahverengi Ajah mensubu Aes Sedai.", "name": "Valera Gorovni", "aliases": ["Valera"]},
+    "ludice-daneen": {"bio": "Beyaz Kule’deki Sarı Ajah mensubu Aes Sedai.", "name": "Ludice Daneen", "aliases": ["Ludice"]},
+  },
+  locations: [
+    ["tamra-ospenya", "amyrlinAntechamber", "confirmed"],
+    ["moiraine", "amyrlinAntechamber", "confirmed"],
+    ["elyas", "nsGreenAjahRooms", "confirmed"],
+    ["kerene-nagashi", "nsKereneRoom", "confirmed"],
+    ["karile", "nsKereneRoom", "confirmed"],
+    ["stepin", "nsKereneRoom", "confirmed"],
+    ["moiraine", "towerCorridors", "confirmed"],
+    ["siuan", "towerCorridors", "confirmed"],
+    ["kerene-nagashi", "towerCorridors", "confirmed"],
+    ["verin", "tarValon", "confirmed"],
+  ],
+  mentions: ["aeldra-najaf", "meilyn-arganya", "valera-gorovni", "ludice-daneen"],
+};

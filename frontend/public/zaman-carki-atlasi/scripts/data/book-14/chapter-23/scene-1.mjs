@@ -1,0 +1,25 @@
+export default {
+  title: "Zamanın Kıyısında",
+  place: "kandorTowerCamp",
+  summary: "Thom Kıyamet Çukuru girişinde kalır.",
+  facts: {
+  },
+  locations: [
+    ["egwene", "kandorTowerCamp", "approximate"],
+    ["gawyn", "kandorTowerCamp", "approximate"],
+    ["egeanin", "kandorTowerCamp", "approximate"],
+    ["bayle-domon", "kandorTowerCamp", "approximate"],
+    ["aviendha", "thakandarValley", "approximate"],
+    ["alivia", "thakandarValley", "approximate"],
+    ["amys", "thakandarValley", "approximate"],
+    ["bera-harkin", "thakandarValley", "approximate"],
+    ["sarene-nemdahl", "thakandarValley", "approximate"],
+    ["duhara", "thakandarValley", "approximate"],
+    ["falion", "thakandarValley", "approximate"],
+    ["rand", "pitEntrance", "confirmed"],
+    ["moiraine", "pitEntrance", "confirmed"],
+    ["nynaeve", "pitEntrance", "confirmed"],
+    ["thom", "pitEntrance", "confirmed"],
+  ],
+  mentions: [],
+};

@@ -1,0 +1,22 @@
+export default {
+  title: "Özel Bir Çağrı",
+  place: "armahnFrozenLake",
+  summary: "Donmuş göldeki görüşme sürerken Egwene, Talmanes’le Kızıl El Birliği hakkında konuşur.",
+  facts: {},
+  locations: [
+    ["egwene","armahnFrozenLake","approximate"],
+    ["sheriam","armahnFrozenLake","approximate"],
+    ["siuan","armahnFrozenLake","approximate"],
+    ["arangar","armahnFrozenLake","approximate"],
+    ["romanda","armahnFrozenLake","approximate"],
+    ["lelaine-akashi","armahnFrozenLake","approximate"],
+    ["talmanes","armahnFrozenLake","approximate"],
+    ["pelivar","armahnFrozenLake","approximate"],
+    ["arathelle","armahnFrozenLake","approximate"],
+    ["aemlyn","armahnFrozenLake","approximate"],
+    ["janya-frende","armahnFrozenLake","approximate"],
+    ["moria-karentanis","armahnFrozenLake","approximate"],
+    ["takima","armahnFrozenLake","approximate"],
+  ],
+  mentions: ["mat","roedran"],
+};

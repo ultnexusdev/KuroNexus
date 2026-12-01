@@ -1,0 +1,25 @@
+export default {
+  title: "Desen İnliyor",
+  place: "ghealdanRoadAnomaly",
+  summary: "Fiziksel kamp ile kurt düşü ayrı tutulur.",
+  facts: {
+  },
+  locations: [
+    ["faile", "ghealdanRoadAnomaly", "confirmed"],
+    ["seonid-traighan", "ghealdanRoadAnomaly", "confirmed"],
+    ["masuri-sokawa", "ghealdanRoadAnomaly", "confirmed"],
+    ["sulin", "ghealdanRoadAnomaly", "confirmed"],
+    ["berelain", "ghealdanRoadAnomaly", "confirmed"],
+    ["annoura", "ghealdanRoadAnomaly", "confirmed"],
+    ["bertain-gallenne", "ghealdanRoadAnomaly", "confirmed"],
+    ["nevarin", "ghealdanRoadAnomaly", "confirmed"],
+    ["perrin", "perrinMovingCamp", "confirmed"],
+    ["galad", "whitecloakJehannahCamp", "confirmed"],
+    ["dain-bornhald", "whitecloakJehannahCamp", "confirmed"],
+    ["jaret-byar", "whitecloakJehannahCamp", "confirmed"],
+    ["harnesh", "whitecloakJehannahCamp", "confirmed"],
+    ["golever", "whitecloakJehannahCamp", "confirmed"],
+    ["basel-gill", "whitecloakJehannahCamp", "confirmed"],
+  ],
+  mentions: [],
+};

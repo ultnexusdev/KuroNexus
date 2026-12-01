@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#121714">
+  <meta name="description" content="Batı Toprakları haritasında kitap ve bölüm seç, karakterlerin konumlarını renkli pinlerle karşılaştır.">
+  <title>Zaman Çarkı Atlası · Dünyanın Gözü</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./atlas.css">
+  <script type="module" src="./scripts/atlas.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#atlas">Atlasa geç</a>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="brand">
+        <span class="compass" aria-hidden="true"><i></i></span>
+        <span>Zaman Çarkı Atlası</span>
+      </div>
+      <button class="quiet-button" id="sources-button" type="button"><span class="book-icon" aria-hidden="true"></span> Kaynaklar</button>
+    </div>
+  </header>
+
+  <main id="atlas" class="atlas">
+    <h1 id="book-title">Dünyanın Gözü</h1>
+    <section class="reading-bar" aria-label="Kitap ve bölüm seçimi">
+      <label class="select-field">
+        <span class="control-label">Kitap</span>
+        <span class="select-wrap"><select id="book-picker"></select></span>
+      </label>
+      <label class="select-field">
+        <span class="control-label">Bölüm</span>
+        <span class="select-wrap"><select id="chapter-picker"></select></span>
+      </label>
+    </section>
+
+    <div class="workspace">
+      <section class="map-card" id="map-card" aria-labelledby="map-title">
+        <header class="map-heading">
+          <h2 id="map-title"><span class="compass map-compass" aria-hidden="true"><i></i></span> Batı Toprakları</h2>
+          <p id="map-caption"></p>
+        </header>
+        <div id="viewport" class="map-viewport" role="region" aria-label="Etkileşimli Batı Toprakları haritası" aria-describedby="map-keys" tabindex="0">
+          <span id="map-keys" class="visually-hidden">Haritayı ok tuşlarıyla kaydır, artı ve eksiyle yakınlaştır veya uzaklaştır. Home tuşu tüm haritayı gösterir.</span>
+          <div id="map-image-layer" class="map-image-layer">
+            <img src="./assets/westlands.jpeg" width="7146" height="5079" alt="Batı Toprakları’nın Üçüncü Çağ haritası, Gerralt Landman" draggable="false" fetchpriority="high">
+          </div>
+          <div id="markers" class="marker-layer"></div>
+          <div class="map-controls" aria-label="Harita görünümü">
+            <button id="zoom-in" type="button" aria-label="Yakınlaştır" title="Yakınlaştır"><span class="zoom-symbol" aria-hidden="true">+</span></button>
+            <button id="zoom-out" type="button" aria-label="Uzaklaştır" title="Uzaklaştır"><span class="zoom-symbol" aria-hidden="true">−</span></button>
+            <button id="map-reset" type="button" aria-label="Tüm haritayı göster" title="Tüm haritayı göster"><span class="focus-icon" aria-hidden="true"></span></button>
+            <button id="map-expand" type="button" aria-label="Tam ekran" title="Tam ekran"><span class="expand-icon" aria-hidden="true"></span></button>
+          </div>
+          <button id="map-fit" class="map-fit" type="button" hidden><span class="focus-icon" aria-hidden="true"></span> Seçilenleri sığdır</button>
+          <p id="map-loading" class="map-loading" role="status" hidden></p>
+          <div id="fullscreen-selection" class="fullscreen-selection" aria-label="Seçili karakterler" hidden></div>
+          <section id="fullscreen-people" class="fullscreen-people" aria-label="İşaretteki karakter" hidden></section>
+        </div>
+      </section>
+
+      <aside class="character-panel" aria-labelledby="characters-title">
+        <header class="character-heading">
+          <h2 id="characters-title">Karakter Dizini</h2>
+          <span class="counter" id="character-count"></span>
+        </header>
+        <div class="search-wrap">
+          <span class="search-icon" aria-hidden="true"></span>
+          <input id="character-search" type="search" autocomplete="off" spellcheck="false" placeholder="Karakter ara…" aria-label="Karakter ara" role="combobox" aria-autocomplete="list" aria-controls="suggestions" aria-expanded="false">
+          <div id="suggestions" class="suggestions" role="listbox" aria-label="Karakter önerileri" hidden></div>
+        </div>
+        <div id="selected-characters" class="selected-characters" role="group" aria-label="Seçili karakterler" hidden></div>
+        <div id="character-content" class="character-content"></div>
+      </aside>
+    </div>
+    <footer class="page-footer">
+      <span id="book-coverage">Dünyanın Gözü · 1–53. Bölümler</span>
+      <span>Harita çizimi <strong>Gerralt Landman · Dimension Door</strong></span>
+    </footer>
+    <noscript><p>Atlası kullanmak için tarayıcında JavaScript’i etkinleştir.</p></noscript>
+  </main>
+
+  <dialog id="portrait-dialog" class="portrait-dialog" aria-labelledby="portrait-dialog-title">
+    <header class="dialog-heading">
+      <h2 id="portrait-dialog-title"></h2>
+      <form method="dialog"><button class="icon-button" aria-label="Portreyi kapat">×</button></form>
+    </header>
+    <img id="portrait-dialog-image" alt="">
+  </dialog>
+
+  <dialog id="sources-dialog" aria-labelledby="sources-title">
+    <header class="dialog-heading">
+      <h2 id="sources-title">Kaynaklar</h2>
+      <form method="dialog"><button class="icon-button" aria-label="Kapat">×</button></form>
+    </header>
+    <p>Karakter ve konum kayıtları Robert Jordan’ın <em>Dünyanın Gözü</em> kitabının 1–53., <em>Büyük Av</em> kitabının 1–50., <em>Yenidendoğan Ejder</em> kitabının 1–56., <em>Gölge Yükseliyor</em> kitabının 1–58., <em>Göğün Ateşleri</em> kitabının önsözü ve 1–56. bölümleri, <em>Kaos Lordu</em> kitabının önsözü, 1–55. bölümleri ve sonsözü, <em>Kılıçtan Taç</em> kitabının önsözü ve 1–41. bölümleri, <em>Hançer Yolu</em> kitabının önsözü ve 1–31. bölümleri, <em>Kışın Yüreği</em> kitabının önsözü ve 1–35. bölümleri, <em>Alacakaranlık Kavşağı</em> kitabının önsözü, 1–30. bölümleri ve sonsözü ile <em>Düş Hançeri</em> kitabının önsözü, 1–37. bölümleri ve sonsözü ile <em>Fırtına Toplanıyor</em> kitabının önsözü, 1–50. bölümleri ve sonsözü ile <em>Geceyarısı Kuleleri</em> kitabının önsözü, 1–57. bölümleri ve sonsözü ile <em>Işığın Anısı</em> kitabının önsözü, 1–49. bölümleri ve sonsözüne dayanıyor. <em>Yeni Bahar</em> öncül romanının 1–26. bölümleri ve sonsözü de kendi okuma sırasıyla yer alıyor. Harita Gerralt Landman’ın <em>The Westlands in the Third Age</em> çizimi.</p>
+    <p><em>Alacakaranlık Kavşağı</em> için Türkçe bölüm başlıkları ve <em>Fırtına Toplanıyor</em> için önsöz, 2–50. bölümler ve sonsözün Türkçe başlıkları geçici çeviridir. 1. bölümün başlığı yayımlanan Türkçe ön okumadan alınmıştır. <em>Geceyarısı Kuleleri</em> ve <em>Işığın Anısı</em> kitaplarının Türkçe bölüm başlıkları geçici çeviri olarak kullanılmıştır.</p>
+    <details>
+      <summary>Dış kaynakları göster</summary>
+      <p>Bu sayfalarda sonraki bölümlere ilişkin bilgiler bulunabilir.</p>
+      <ul>
+        <li><a href="https://academic.macmillan.com/academictrade/9781250768681/theeyeoftheworld/" target="_blank" rel="noopener">Tor / Macmillan · 1. bölüm ön okuması</a></li>
+        <li><a href="https://www.ithakiyayingrubu.com/zaman-carki-1-dunyanin-gozu" target="_blank" rel="noopener">İthaki Yayınları · Dünyanın Gözü</a></li>
+        <li><a href="https://www.encyclopaedia-wot.org/Wiki.jsp?page=The+Eye+of+the+World" target="_blank" rel="noopener">Encyclopaedia WoT · Dünyanın Gözü</a></li>
+        <li><a href="https://library.tarvalon.net/index.php?title=The_Great_Hunt:_Chapter_Summaries" target="_blank" rel="noopener">Tar Valon Library · Büyük Av</a></li>
+        <li><a href="https://www.encyclopaedia-wot.org/Wiki.jsp?page=The+Dragon+Reborn" target="_blank" rel="noopener">Encyclopaedia WoT · Yenidendoğan Ejder</a></li>
+        <li><a href="https://www.ithakiyayingrubu.com/gogun-atesleri-zaman-carki-5" target="_blank" rel="noopener">İthaki Yayınları · Göğün Ateşleri</a></li>
+        <li><a href="https://www.encyclopaedia-wot.org/Wiki.jsp?page=The+Fires+of+Heaven" target="_blank" rel="noopener">Encyclopaedia WoT · Göğün Ateşleri</a></li>
+        <li><a href="https://www.ithakiyayingrubu.com/kaos-lordu-zaman-carki-6" target="_blank" rel="noopener">İthaki Yayınları · Kaos Lordu</a></li>
+        <li><a href="https://encyclopaedia-wot.org/Wiki.jsp?page=Lord+of+Chaos" target="_blank" rel="noopener">Encyclopaedia WoT · Kaos Lordu</a></li>
+        <li><a href="https://encyclopaedia-wot.org/Wiki.jsp?page=A+Crown+of+Swords" target="_blank" rel="noopener">Encyclopaedia WoT · Kılıçtan Taç</a></li>
+        <li><a href="https://encyclopaedia-wot.org/Wiki.jsp?page=The+Path+of+Daggers" target="_blank" rel="noopener">Encyclopaedia WoT · Hançer Yolu</a></li>
+        <li><a href="https://encyclopaedia-wot.org/Wiki.jsp?page=Winter%27s+Heart" target="_blank" rel="noopener">Encyclopaedia WoT · Kışın Yüreği</a></li>
+        <li><a href="https://www.encyclopaedia-wot.org/Wiki.jsp?page=Crossroads+of+Twilight" target="_blank" rel="noopener">Encyclopaedia WoT · Alacakaranlık Kavşağı</a></li>
+        <li><a href="https://www.ithakiyayingrubu.com/alacakaranlik-kavsagi-zaman-carki-10" target="_blank" rel="noopener">İthaki Yayınları · Alacakaranlık Kavşağı</a></li>
+        <li><a href="https://www.encyclopaedia-wot.org/Wiki.jsp?page=Knife+of+Dreams" target="_blank" rel="noopener">Encyclopaedia WoT · Düş Hançeri</a></li>
+        <li><a href="https://bdebooks.com/tr/books/dus-hanceri-robert-jordan/" target="_blank" rel="noopener">Türkçe içindekiler · Düş Hançeri</a></li>
+        <li><a href="https://www.ithakiyayingrubu.com/firtina-toplaniyor-zaman-carki-12-1-kitap" target="_blank" rel="noopener">İthaki Yayınları · Fırtına Toplanıyor</a></li>
+        <li><a href="https://library.tarvalon.net/index.php?title=The_Gathering_Storm:_Chapter_Summaries" target="_blank" rel="noopener">Tar Valon Library · Fırtına Toplanıyor</a></li>
+        <li><a href="https://www.encyclopaedia-wot.org/Wiki.jsp?page=The+Gathering+Storm" target="_blank" rel="noopener">Encyclopaedia WoT · Fırtına Toplanıyor</a></li>
+        <li><a href="https://www.birazoku.com/firtina-toplaniyor-zaman-carki-12-cilt" target="_blank" rel="noopener">Türkçe ön okuma · Fırtına Toplanıyor</a></li>
+        <li><a href="https://www.ithakiyayingrubu.com/geceyarisi-kuleleri-zaman-carki-on-ucuncu-kitap" target="_blank" rel="noopener">İthaki Yayınları · Geceyarısı Kuleleri</a></li>
+        <li><a href="https://library.tarvalon.net/index.php?title=Towers_of_Midnight:_Chapter_Summaries" target="_blank" rel="noopener">Tar Valon Library · Geceyarısı Kuleleri</a></li>
+        <li><a href="https://www.encyclopaedia-wot.org/Wiki.jsp?page=Towers+of+Midnight" target="_blank" rel="noopener">Encyclopaedia WoT · Geceyarısı Kuleleri</a></li>
+        <li><a href="https://www.ithakiyayingrubu.com/isigin-anisi-zaman-carki-14" target="_blank" rel="noopener">İthaki Yayınları · Işığın Anısı</a></li>
+        <li><a href="https://library.tarvalon.net/index.php?title=A_Memory_of_Light:_Chapter_Summaries" target="_blank" rel="noopener">Tar Valon Library · Işığın Anısı</a></li>
+        <li><a href="https://www.encyclopaedia-wot.org/Wiki.jsp?page=A+Memory+of+Light" target="_blank" rel="noopener">Encyclopaedia WoT · Işığın Anısı</a></li>
+        <li><a href="https://www.ithakiyayingrubu.com/yeni-bahar-zaman-carki-baslangic-kitabi" target="_blank" rel="noopener">İthaki Yayınları · Yeni Bahar</a></li>
+        <li><a href="https://bdebooks.com/tr/books/yeni-bahar-robert-jordan/" target="_blank" rel="noopener">Türkçe içindekiler · Yeni Bahar</a></li>
+        <li><a href="https://library.tarvalon.net/index.php?title=New_Spring:_Chapter_Summaries" target="_blank" rel="noopener">Tar Valon Library · Yeni Bahar</a></li>
+        <li><a href="https://wot.fandom.com/wiki/The_Eye_of_the_World" target="_blank" rel="noopener">A Wheel of Time Wiki · Kitap dizini</a></li>
+        <li><a href="https://zamancarki.fandom.com/tr/wiki/D%C3%BCnyan%C4%B1n_G%C3%B6z%C3%BC" target="_blank" rel="noopener">Zaman Çarkı Wiki · Türkçe adlandırma</a></li>
+        <li><a href="https://gerraltlandman.artstation.com/projects/qQOQNn" target="_blank" rel="noopener">Gerralt Landman · Harita</a></li>
+        <li><a href="https://linktr.ee/dimensiondoormaps" target="_blank" rel="noopener">Dimension Door · Orijinal sepya harita</a></li>
+      </ul>
+    </details>
+  </dialog>
+</body>
+</html>

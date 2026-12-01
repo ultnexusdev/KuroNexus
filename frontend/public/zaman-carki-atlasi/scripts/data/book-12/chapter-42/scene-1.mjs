@@ -1,0 +1,28 @@
+export default {
+  title: "Tear Taşı’nın Önünde",
+  place: "bandarEbanSquare",
+  summary: "Rand’ın Tear’a varışı görülür. Ituralde’den gelen haber onun pinini taşımaz.",
+  facts: {
+    "iralin": {"bio": "Bandar Eban’da yiyecek depolarından sorumlu görevli.", "name": "Iralin"},
+  },
+  locations: [
+    ["iralin", "bandarEbanSquare", "confirmed"],
+    ["damer-flinn", "tearFeastersRun", "confirmed"],
+    ["naeff", "tearFeastersRun", "confirmed"],
+    ["beldeine", "tearFeastersRun", "confirmed"],
+    ["corele-hovian", "tearFeastersRun", "confirmed"],
+    ["erian", "tearFeastersRun", "confirmed"],
+    ["merise", "tearFeastersRun", "confirmed"],
+    ["nesune", "tearFeastersRun", "confirmed"],
+    ["sarene-nemdahl", "tearFeastersRun", "confirmed"],
+    ["rand", "tearStoneWelcome", "confirmed"],
+    ["min", "tearStoneWelcome", "confirmed"],
+    ["davram-bashere", "tearStoneWelcome", "confirmed"],
+    ["darlin", "tearStoneWelcome", "confirmed"],
+    ["dobraine", "tearStoneWelcome", "confirmed"],
+    ["alanna", "tearStoneWelcome", "confirmed"],
+    ["weiramon", "tearStoneWelcome", "confirmed"],
+    ["caraline-damodred", "tearStoneWelcome", "confirmed"],
+  ],
+  mentions: ["cadsuane", "nynaeve", "rodel-ituralde"],
+};

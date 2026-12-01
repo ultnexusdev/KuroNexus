@@ -1,0 +1,27 @@
+export default {
+  title: "Sürükleniş",
+  place: "toMBlight",
+  summary: "Shayol Ghul Faile için hâlâ hedeftir. Rand’ın zaman dışındaki görümü fiziksel pini taşımaz.",
+  facts: {
+    "setalle-anan": {"bio": "Eskiden Ebou Dar’da han işleten Setalle Anan. Tek Güç’ü kullanma yeteneğini kaybettiğini açıklar."},
+    "kiruna": {"bio": "Arafelli Yeşil Ajah Aes Sedai’si ve Kral Paitar’ın kız kardeşi. Thakan’dar’da öldürülür.", "name": "Kiruna Nachiman", "aliases": ["Kiruna"]},
+    "faeldrin": {"bio": "Yeşil Ajah mensubu Aes Sedai. Thakan’dar’da öldürülür.", "name": "Faeldrin Harella", "aliases": ["Faeldrin"]},
+  },
+  locations: [
+    ["faile", "toMBlight", "confirmed"],
+    ["mandevwin", "toMBlight", "confirmed"],
+    ["aravine-carnel", "toMBlight", "confirmed"],
+    ["harnan", "toMBlight", "confirmed"],
+    ["setalle-anan", "toMBlight", "confirmed"],
+    ["arrela", "toMBlight", "confirmed"],
+    ["aviendha", "thakandarValley", "approximate"],
+    ["sarene-nemdahl", "thakandarValley", "approximate"],
+    ["damer-flinn", "thakandarValley", "approximate"],
+    ["kiruna", "thakandarValley", "approximate"],
+    ["faeldrin", "thakandarValley", "approximate"],
+    ["graendal", "thakandarValley", "approximate"],
+    ["graendal", "thakandarGatewayDeparture", "confirmed"],
+    ["sarene-nemdahl", "thakandarGatewayDeparture", "confirmed"],
+  ],
+  mentions: ["rand", "perrin", "lanfear"],
+};

@@ -1,0 +1,20 @@
+export default {
+  title: "Pembe Kurdeleler",
+  place: "ebouDarPalaceBarracks",
+  summary: "Mat ile Noal Tarasin Sarayı’na girer. Mat, Tylin’in odasında Seanchan heyetiyle karşılaşır.",
+  facts: {},
+  locations: [
+    ["noal","ebouDarPalaceBarracks"],
+    ["chel-vanin","ebouDarPalaceBarracks"],
+    ["harnan","ebouDarPalaceBarracks"],
+    ["mat","ebouDarTarasinPalace"],
+    ["juilin-sandar","ebouDarTarasinPalace"],
+    ["tylin","ebouDarTarasinPalace"],
+    ["suroth","ebouDarTarasinPalace"],
+    ["tuon","ebouDarTarasinPalace"],
+    ["selucia","ebouDarTarasinPalace"],
+    ["anath","ebouDarTarasinPalace"],
+    ["teslyn","ebouDarDamaneQuarters"],
+  ],
+  mentions: [],
+};

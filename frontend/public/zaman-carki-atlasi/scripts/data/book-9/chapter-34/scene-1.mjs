@@ -1,0 +1,22 @@
+export default {
+  title: "Arıkuşunun Sırrı",
+  place: "farMaddingPrison",
+  summary: "Rand Far Madding’de tutulur. Cadsuane, Konsey’le görüşür.",
+  facts: {},
+  locations: [
+    ["rand","farMaddingPrison"],
+    ["cadsuane","farMaddingCouncil"],
+    ["merise","farMaddingCouncil"],
+    ["corele-hovian","farMaddingCouncil"],
+    ["daigian","farMaddingCouncil"],
+    ["kumira","farMaddingCouncil"],
+    ["eben-hopwil","farMaddingCouncil"],
+    ["damer-flinn","farMaddingCouncil"],
+    ["jahar-narishma","farMaddingCouncil"],
+    ["nynaeve","farMaddingCouncil"],
+    ["min","farMaddingCouncil"],
+    ["alivia","farMaddingCouncil"],
+    ["aleis-barsalla","farMaddingCouncil"],
+  ],
+  mentions: ["lan","elaida"],
+};

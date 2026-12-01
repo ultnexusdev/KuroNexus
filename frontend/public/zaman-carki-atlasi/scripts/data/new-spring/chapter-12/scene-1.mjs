@@ -1,0 +1,25 @@
+export default {
+  title: "Yuvaya Geliş",
+  place: "nsBlueAjahRooms",
+  summary: "Beyaz Kule ve Lan’ın keşif kampı ayrı sahnelerdir. Malkier yolculuk hedefidir.",
+  facts: {
+    "eadyth": {"bio": "Mavi Ajah mensubu Meclis üyesi ve Ajah’ın önderi."},
+    "cetalia-delveinde": {"bio": "Mavi Ajah’ın haber ağını yöneten ve Siuan’ı yanına alan Aes Sedai.", "name": "Cetalia Delveinde", "aliases": ["Cetalia"]},
+    "cabriana-mecandes": {"bio": "Beyaz Kule’deki Mavi Ajah mensubu Aes Sedai.", "name": "Cabriana Mecandes", "aliases": ["Cabriana"]},
+    "kairen-stang": {"bio": "Beyaz Kule’deki Mavi Ajah mensubu Aes Sedai.", "name": "Kairen Stang", "aliases": ["Kairen"]},
+  },
+  locations: [
+    ["moiraine", "nsBlueAjahRooms", "confirmed"],
+    ["siuan", "nsBlueAjahRooms", "confirmed"],
+    ["eadyth", "nsBlueAjahRooms", "confirmed"],
+    ["cabriana-mecandes", "nsBlueAjahRooms", "confirmed"],
+    ["cetalia-delveinde", "nsBlueAjahRooms", "confirmed"],
+    ["anaiya", "nsBlueAjahRooms", "confirmed"],
+    ["kairen-stang", "nsBlueAjahRooms", "confirmed"],
+    ["lan", "nsKinslayerScoutCamp", "approximate"],
+    ["bukama", "nsKinslayerScoutCamp", "approximate"],
+    ["rakim", "nsKinslayerScoutCamp", "approximate"],
+    ["caniedrin", "nsKinslayerScoutCamp", "approximate"],
+  ],
+  mentions: [],
+};

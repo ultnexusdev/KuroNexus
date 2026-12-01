@@ -1,0 +1,28 @@
+export default {
+  title: "Sürprizler",
+  place: "towerAcceptedGallery",
+  summary: "Sayım kampına gönderilenler için yeni varış gösterilmez.",
+  facts: {
+    "sheriam": {"bio": "Beyaz Kule’de Moiraine ile Siuan’ın tanıdığı Kabuledilmiş.", "name": "Sheriam Bayanar", "aliases": ["Sheriam"]},
+    "laras": {"bio": "Beyaz Kule’nin mutfaklarından sorumlu kadın.", "name": "Laras"},
+    "jarna-malari": {"bio": "Gri Ajah’ın Kule Meclisi’ndeki temsilcilerinden biri.", "name": "Jarna Malari", "aliases": ["Jarna"]},
+    "tsutama": {"bio": "Kızıl Ajah’ın Kule Meclisi’ndeki temsilcilerinden biri.", "name": "Tsutama Rath", "aliases": ["Tsutama"]},
+    "taringail": {"bio": "Moiraine’in üvey ağabeyi ve Andor kraliçesinin eşi.", "name": "Taringail Damodred"},
+  },
+  locations: [
+    ["moiraine", "towerAcceptedGallery", "confirmed"],
+    ["siuan", "towerAcceptedGallery", "confirmed"],
+    ["merean", "towerAcceptedGallery", "confirmed"],
+    ["sheriam", "towerAcceptedGallery", "confirmed"],
+    ["katerine", "towerAcceptedGallery", "confirmed"],
+    ["laras", "towerKitchens", "confirmed"],
+    ["moiraine", "amyrlinAntechamber", "confirmed"],
+    ["siuan", "amyrlinAntechamber", "confirmed"],
+    ["elaida", "amyrlinAntechamber", "confirmed"],
+    ["tamra-ospenya", "amyrlinAntechamber", "confirmed"],
+    ["moiraine", "towerCorridors", "confirmed"],
+    ["jarna-malari", "towerCorridors", "confirmed"],
+    ["tsutama", "towerCorridors", "confirmed"],
+  ],
+  mentions: [],
+};

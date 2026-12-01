@@ -1,0 +1,28 @@
+export default {
+  title: "Aleve Mühürlü",
+  place: "tarValonRebelAmyrlinTent",
+  summary: "Beyaz Kule’deki Ajah önderleriyle isyancı Meclis ayrı yerlerdedir.",
+  facts: {
+    "jesse-bilal": {"bio": "Beyaz Kule’de Kahverengi Ajah’ın önderi.", "name": "Jesse Bilal", "aliases": ["Jesse"]},
+    "serancha-colvine": {"bio": "Beyaz Kule’de Gri Ajah’ın önderi.", "name": "Serancha Colvine", "aliases": ["Serancha"]},
+    "moria-karentanis": {"bio": "İsyancı Mecliste Mavi Ajah’ı temsil eder. Egwene’in sorgusu sırasında Kara Ajah üyeliği ortaya çıkar."},
+  },
+  locations: [
+    ["chesa", "tarValonRebelAmyrlinTent", "approximate"],
+    ["jesse-bilal", "towerSeniorRooms", "confirmed"],
+    ["adelorna", "towerSeniorRooms", "confirmed"],
+    ["suana", "towerSeniorRooms", "confirmed"],
+    ["ferane", "towerSeniorRooms", "confirmed"],
+    ["serancha-colvine", "towerSeniorRooms", "confirmed"],
+    ["egwene", "tarValonRebelHall", "approximate"],
+    ["sheriam", "tarValonRebelHall", "approximate"],
+    ["moria-karentanis", "tarValonRebelHall", "approximate"],
+    ["romanda", "tarValonRebelHall", "approximate"],
+    ["lelaine-akashi", "tarValonRebelHall", "approximate"],
+    ["takima", "tarValonRebelHall", "approximate"],
+    ["siuan", "tarValonRebelCamp", "approximate"],
+    ["gareth-bryne", "tarValonRebelCamp", "approximate"],
+    ["gawyn", "tarValonRebelCamp", "approximate"],
+  ],
+  mentions: [],
+};

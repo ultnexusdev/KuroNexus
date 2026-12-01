@@ -1,0 +1,62 @@
+export default {
+  title: 'Çark’ın Anlattıkları',
+  place: 'innYard',
+  summary: 'Tam uyanıyor. Hancı ve köylüler dışarıdayken Moiraine, Manetheren’in geçmişini anlatıyor.',
+  facts: {
+    hari: {
+      name: 'Hari Coplin',
+      aliases: ['Hari'],
+      bio: 'Emond Meydanı köylüsü ve Darl Coplin’in kardeşi.',
+    },
+    paet: {
+      name: 'Paet al’Caar',
+      aliases: ['Paet'],
+      bio: 'Emond Meydanı köylüsü ve Wil al’Caar’ın babası.',
+    },
+    wil: {
+      name: 'Wil al’Caar',
+      aliases: ['Wil'],
+      bio: 'Emond Meydanı’ndan bir genç ve Paet al’Caar’ın oğlu.',
+    },
+    eward: {
+      name: 'Eward Candwin',
+      aliases: ['Eward'],
+      bio: 'Emond Meydanı’nda yaşayan bir köylü.',
+    },
+    aemon: {
+      name: 'Aemon al Caar al Thorin',
+      aliases: ['Aemon', 'Kral Aemon'],
+      kind: 'history',
+      bio: 'Trolloc Savaşları döneminde Manetheren kralı ve Eldrene’in eşi.',
+    },
+    eldrene: {
+      name: 'Eldrene ay Ellan ay Carlan',
+      aliases: ['Eldrene', 'Kraliçe Eldrene'],
+      kind: 'history',
+      bio: 'Manetheren kraliçesi, Aemon’un eşi ve Tek Güç kullanabilen bir Aes Sedai.',
+    },
+    baalzamon: {
+      name: 'Ba’alzamon',
+      aliases: ['Baalzamon'],
+      kind: 'lore',
+      bio: 'Manetheren’in yıkılışıyla ilgili anlatıda Gölge’nin sancağıyla birlikte anılan ad.',
+    },
+  },
+  locations: [
+    ['rand', 'innYard'],
+    ['tam', 'innRoom'],
+    ['lan', 'innYard'],
+    ['mat', 'innYard'],
+    ['moiraine', 'innYard'],
+    ['bran', 'innYard'],
+    ['haral', 'innYard'],
+    ['darl', 'innYard'],
+    ['hari', 'innYard'],
+    ['paet', 'innYard'],
+    ['wil', 'innYard'],
+    ['eward', 'innYard'],
+    ['bili', 'innYard'],
+    ['cenn', 'innYard'],
+  ],
+  mentions: ['alvere', 'oren', 'jon', 'aemon', 'eldrene', 'baalzamon'],
+};

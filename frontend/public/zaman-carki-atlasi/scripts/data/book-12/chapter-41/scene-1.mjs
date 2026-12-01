@@ -1,0 +1,25 @@
+export default {
+  title: "Bir Güç Kaynağı",
+  place: "towerDefenseRoom",
+  summary: "Elaida güneye doğru götürülür. Egwene’in isyancı kampındaki varışı 43. bölümde görülür.",
+  facts: {
+    "elaida": {"bio": "Kırmızı Ajah kökenli, Kehanet yeteneğine sahip eski Amyrlin. Seanchan onu esir alıp damane olarak Suffa adını verir.", "aliases": ["Elaida", "Elaida Sedai", "Suffa"]},
+    "chubain": {"bio": "Beyaz Kule Muhafızlarının komutanı. Seanchan baskınında Kule’nin savunmasında görev alır.", "name": "Jimar Chubain", "aliases": ["Chubain"]},
+  },
+  locations: [
+    ["saerin-asnobar", "towerDefenseRoom", "confirmed"],
+    ["katerine", "towerDefenseRoom", "confirmed"],
+    ["chubain", "towerDefenseRoom", "confirmed"],
+    ["egwene", "towerNoviceRooms", "confirmed"],
+    ["siuan", "towerNoviceRooms", "confirmed"],
+    ["gareth-bryne", "towerNoviceRooms", "confirmed"],
+    ["gawyn", "towerNoviceRooms", "confirmed"],
+    ["egwene", "towerRescueDeparture", "confirmed"],
+    ["siuan", "towerRescueDeparture", "confirmed"],
+    ["gareth-bryne", "towerRescueDeparture", "confirmed"],
+    ["gawyn", "towerRescueDeparture", "confirmed"],
+    ["elaida", "towerAmyrlinQuarters", "reported", "Mair, Elaida’nın burada kaçırıldığını anlatır."],
+    ["elaida", "elaidaFlight", "confirmed"],
+  ],
+  mentions: [],
+};

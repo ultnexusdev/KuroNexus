@@ -1,0 +1,20 @@
+export default {
+  title: "Stave ve Ustura",
+  place: "altaraJuradorShowCamp",
+  summary: "Mat Jurador’a uğrayıp kumpanyaya döner. Tuon ve Noal kamptadır.",
+  facts: {},
+  locations: [
+    ["mat", "altaraJurador"],
+    ["mat", "altaraJuradorShowCamp", "approximate"],
+    ["valan-luca", "altaraJuradorShowCamp", "approximate"],
+    ["aludra", "altaraJuradorShowCamp", "approximate"],
+    ["egeanin", "altaraJuradorShowCamp", "approximate"],
+    ["bayle-domon", "altaraJuradorShowCamp", "approximate"],
+    ["tuon", "altaraJuradorShowCamp", "approximate"],
+    ["noal", "altaraJuradorShowCamp", "approximate"],
+    ["olver", "altaraJuradorShowCamp", "approximate"],
+    ["selucia", "altaraJuradorShowCamp", "approximate"],
+    ["juilin-sandar", "altaraJuradorShowCamp", "approximate"],
+  ],
+  mentions: ["rand", "min", "jain", "cowin"],
+};

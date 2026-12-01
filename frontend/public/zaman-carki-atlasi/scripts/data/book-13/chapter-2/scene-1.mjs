@@ -1,0 +1,26 @@
+export default {
+  title: "Liderlik Meseleleri",
+  place: "ghealdanJehannahRoad",
+  summary: "İki kafile ayrı yerlerdedir. Asunawa’nın akıbeti aktarılır.",
+  facts: {
+    "galad": {"bio": "Taringail Damodred ve Tigraine’in oğlu, Elayne ile Gawyn’in üvey kardeşi. Beyazpelerinlerin Lord Komutanı olarak kabul edilir."},
+  },
+  locations: [
+    ["perrin", "ghealdanJehannahRoad", "approximate"],
+    ["faile", "ghealdanJehannahRoad", "approximate"],
+    ["tam", "ghealdanJehannahRoad", "approximate"],
+    ["gaul", "ghealdanJehannahRoad", "approximate"],
+    ["berelain", "ghealdanJehannahRoad", "approximate"],
+    ["annoura", "ghealdanJehannahRoad", "approximate"],
+    ["bertain-gallenne", "ghealdanJehannahRoad", "approximate"],
+    ["gerard-arganda", "ghealdanJehannahRoad", "approximate"],
+    ["alliandre", "ghealdanJehannahRoad", "approximate"],
+    ["galad", "whitecloakGhealdanSwamp", "confirmed"],
+    ["trom", "whitecloakGhealdanSwamp", "confirmed"],
+    ["dain-bornhald", "whitecloakGhealdanSwamp", "confirmed"],
+    ["jaret-byar", "whitecloakGhealdanSwamp", "confirmed"],
+    ["harnesh", "whitecloakGhealdanSwamp", "confirmed"],
+    ["basel-gill", "ghealdanJehannahRoad", "reported", "Fennel, Basel Gill’in Lugard yönünde ilerlediğini bildirir."],
+  ],
+  mentions: [],
+};

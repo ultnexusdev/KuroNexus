@@ -1,0 +1,27 @@
+export default {
+  title: "Teslim Olma Zamanı",
+  place: "nsChachinPalacePassage",
+  summary: "Bukama sarayın içinde bulunur. Diğer karakterlerin son gözlemi balkondadır.",
+  facts: {
+    "bukama": {"bio": "Malkier düşerken Lan’ı kurtaran muhafızlardan biri. Aesdaishar Sarayı’nda öldürülür.", "aliases": ["Bukama"]},
+    "merean": {"bio": "Mavi Ajah mensubu olarak tanınan eski Acemiler Hanımı. Chachin’de Gölge’ye hizmet ettiği ortaya çıkar ve Moiraine’le çatışmasında ölür.", "aliases": ["Merean"]},
+    "ryne": {"bio": "Arafelli kılıç ustası ve Karanlıkdostu. Bukama’yı öldürür ve Aesdaishar Sarayı’ndaki çatışmada Lan’a yenilir.", "aliases": ["Ryne"]},
+    "brys": {"bio": "Kandor Kraliçesi Ethenielle’in eşi ve Kılıçtaşıyanı. Chachin’de Merean tarafından öldürülür.", "aliases": ["Brys"]},
+    "diryk": {"bio": "Brys ile Ethenielle’in ikinci oğlu. Merean tarafından saray balkonundan düşürülür."},
+    "iselle": {"bio": "Edeyn Arrel’in kızı. Aesdaishar Sarayı’ndaki çatışmada balkondan düşerek ölür.", "aliases": ["Iselle"]},
+  },
+  locations: [
+    ["lan", "nsChachinPalacePassage", "confirmed"],
+    ["bukama", "nsChachinPalacePassage", "confirmed"],
+    ["moiraine", "nsChachinMoiraineQuarters", "confirmed"],
+    ["lan", "nsChachinMoiraineQuarters", "confirmed"],
+    ["moiraine", "nsChachinBalcony", "confirmed"],
+    ["lan", "nsChachinBalcony", "confirmed"],
+    ["merean", "nsChachinBalcony", "confirmed"],
+    ["ryne", "nsChachinBalcony", "confirmed"],
+    ["brys", "nsChachinBalcony", "confirmed"],
+    ["diryk", "nsChachinBalcony", "confirmed"],
+    ["iselle", "nsChachinBalcony", "confirmed"],
+  ],
+  mentions: [],
+};

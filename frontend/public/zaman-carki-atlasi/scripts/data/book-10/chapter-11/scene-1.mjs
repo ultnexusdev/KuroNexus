@@ -1,0 +1,20 @@
+export default {
+  title: "Borçlardan Söz Açılınca",
+  place: "caemlynPalaceCorridors",
+  summary: "Elayne, Aviendha ve Birgitte, kuşatma altındaki Caemlyn’in sarayına girer.",
+  facts: {},
+  locations: [
+    ["caseille", "caemlynPalaceStables"],
+    ["elayne", "caemlynPalaceCorridors"],
+    ["aviendha", "caemlynPalaceCorridors"],
+    ["birgitte", "caemlynPalaceCorridors"],
+    ["vandene", "caemlynPalaceCorridors"],
+    ["careane-fransi", "caemlynPalaceCorridors"],
+    ["sareitha-tomares", "caemlynPalaceCorridors"],
+    ["merilille", "caemlynPalaceCorridors"],
+    ["kirstian", "caemlynPalaceCorridors"],
+    ["garenia", "caemlynPalaceCorridors"],
+    ["doilin-mellar", "caemlynPalaceCorridors"],
+  ],
+  mentions: ["sumeko", "dyelin", "reanne", "arymilla", "elenia", "naean"],
+};

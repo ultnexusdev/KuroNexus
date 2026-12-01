@@ -1,0 +1,26 @@
+export default {
+  title: "İçin İçin Yanan Şehir",
+  place: "caemlynElayneCamp",
+  summary: "Caemlyn çevresindeki ordugâh ve Siyah Kule tutsakları ayrı kaydedilir.",
+  facts: {
+  },
+  locations: [
+    ["elayne", "caemlynElayneCamp", "approximate"],
+    ["perrin", "caemlynElayneCamp", "approximate"],
+    ["birgitte", "caemlynElayneCamp", "approximate"],
+    ["charlz-guybon", "caemlynElayneCamp", "approximate"],
+    ["talmanes", "caemlynElayneCamp", "approximate"],
+    ["davram-bashere", "caemlynElayneCamp", "approximate"],
+    ["dannil-lewin", "caemlynElayneCamp", "approximate"],
+    ["androl-genhald", "blackTowerCells", "confirmed"],
+    ["jonneth-dowtry", "blackTowerCells", "confirmed"],
+    ["algarin", "blackTowerCells", "confirmed"],
+    ["pevara", "blackTowerCells", "confirmed"],
+    ["evinel-vinchova", "blackTowerCells", "confirmed"],
+    ["atal-mishraile", "blackTowerCells", "confirmed"],
+    ["mezar-kurin", "blackTowerCells", "confirmed"],
+    ["logain", "blackTowerCells", "confirmed"],
+    ["saldaea-false-dragon", "blackTowerCells", "confirmed"],
+  ],
+  mentions: [],
+};

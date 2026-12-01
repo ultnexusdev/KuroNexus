@@ -1,0 +1,21 @@
+export default {
+  title: "Beklenti",
+  place: "caemlynElayneRooms",
+  summary: "Elayne, Sınırboyları ordularından dönen Merilille’in raporunu dinler.",
+  facts: {},
+  locations: [
+    ["doilin-mellar","caemlynElayneRooms"],
+    ["elayne","caemlynElayneRooms"],
+    ["aviendha","caemlynElayneRooms"],
+    ["halwin-norry","caemlynElayneRooms"],
+    ["reene-harfor","caemlynElayneRooms"],
+    ["birgitte","caemlynElayneRooms"],
+    ["merilille","caemlynPalaceCourtyard"],
+    ["reanne","caemlynPalaceCourtyard"],
+    ["ethenielle","braemBorderlanders","reported","Merilille, dört hükümdarın Braem Ormanı’nda bulunduğunu bildirir.",{"retainReport":true}],
+    ["paitar-nachiman","braemBorderlanders","reported","Merilille, dört hükümdarın Braem Ormanı’nda bulunduğunu bildirir.",{"retainReport":true}],
+    ["easar","braemBorderlanders","reported","Merilille, dört hükümdarın Braem Ormanı’nda bulunduğunu bildirir.",{"retainReport":true}],
+    ["tenobia","braemBorderlanders","reported","Merilille, dört hükümdarın Braem Ormanı’nda bulunduğunu bildirir.",{"retainReport":true}],
+  ],
+  mentions: ["egwene","morgase","naean","elenia"],
+};

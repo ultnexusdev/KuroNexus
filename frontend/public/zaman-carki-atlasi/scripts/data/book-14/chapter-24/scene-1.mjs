@@ -1,0 +1,26 @@
+export default {
+  title: "Alametleri Görmezden Gelmek",
+  place: "ebouDarTarasinPalace",
+  summary: "Seanchan ordusunun hareket emri henüz yeni bir varış göstermez.",
+  facts: {
+    "mat": {"bio": "İki Nehirli ta’veren, Valere Borusu’nu çalan kişi ve Kızıl El Birliği’nin komutanı. Seanchan’da Fortuona’nın eşi, Kuzgunların Prensi ve Knotai adıyla tanınır.", "aliases": ["Mat", "Mat Cauthon", "Kuzgunların Prensi", "Knotai"]},
+  },
+  locations: [
+    ["tuon", "ebouDarTarasinPalace", "confirmed"],
+    ["beslan", "ebouDarTarasinPalace", "confirmed"],
+    ["galgan", "ebouDarTarasinPalace", "confirmed"],
+    ["mat", "ebouDarTarasinPalace", "confirmed"],
+    ["selucia", "ebouDarTarasinPalace", "confirmed"],
+    ["abaldar-yulan", "ebouDarTarasinPalace", "confirmed"],
+    ["lan", "tarwinsGap", "confirmed"],
+    ["andere", "tarwinsGap", "confirmed"],
+    ["aludra", "cairhienNorthArtillery", "approximate"],
+    ["talmanes", "cairhienNorthArtillery", "approximate"],
+    ["elayne", "cairhienNorthFront", "approximate"],
+    ["birgitte", "cairhienNorthFront", "approximate"],
+    ["rodel-ituralde", "thakandarCamp", "approximate"],
+    ["alsalam", "thakandarCamp", "approximate"],
+    ["zaida-din-parede", "thakandarCamp", "approximate"],
+  ],
+  mentions: [],
+};

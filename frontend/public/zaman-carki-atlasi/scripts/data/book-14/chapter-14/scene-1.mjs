@@ -1,0 +1,25 @@
+export default {
+  title: "Çatalkök Dozları",
+  place: "blackTowerTurningRoom",
+  summary: "Siyah Kule’den açılan geçitlerin varış yerleri bu bölümde görülmez. Düş sahnesi fiziksel pin oluşturmaz.",
+  facts: {
+    "toveine": {"bio": "Kırmızı Ajah mensubu Aes Sedai ve Siyah Kule’ye gönderilen Kule heyetinin eski komutanı. İradesi dışında Gölge’ye döndürülür."},
+  },
+  locations: [
+    ["androl-genhald", "blackTowerTurningRoom", "confirmed"],
+    ["pevara", "blackTowerTurningRoom", "confirmed"],
+    ["algarin", "blackTowerTurningRoom", "confirmed"],
+    ["logain", "blackTowerTurningRoom", "confirmed"],
+    ["toveine", "blackTowerTurningRoom", "confirmed"],
+    ["graendal", "blackTowerTurningRoom", "confirmed"],
+    ["saldaea-false-dragon", "blackTowerTurningRoom", "confirmed"],
+    ["atal-mishraile", "blackTowerTurningRoom", "confirmed"],
+    ["evinel-vinchova", "blackTowerTurningRoom", "confirmed"],
+    ["canler", "blackTowerTurningRoom", "confirmed"],
+    ["jonneth-dowtry", "blackTowerTurningRoom", "confirmed"],
+    ["logain", "blackTowerDeparture", "confirmed"],
+    ["saldaea-false-dragon", "blackTowerDeparture", "confirmed"],
+    ["graendal", "blackTowerDeparture", "confirmed"],
+  ],
+  mentions: ["perrin", "gaul", "lanfear"],
+};

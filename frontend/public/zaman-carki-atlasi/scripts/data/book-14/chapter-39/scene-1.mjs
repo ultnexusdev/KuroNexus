@@ -1,0 +1,28 @@
+export default {
+  title: "Savaşanlar",
+  place: "shayolGhulPit",
+  summary: "Olver’in sığınağı, Elayne’in bulunduğu harabeler ve Merrilor’daki savaş hattı ayrı tutulur.",
+  facts: {
+    "birgitte": {"bio": "Valere Borusu’nun kahramanı ve Elayne’in eski Muhafızı. Daved Hanlon tarafından öldürüldükten sonra Boru’nun çağrısıyla Merrilor’da belirir."},
+    "olver": {"bio": "Mat’in himayesindeki genç. Merrilor’da Valere Borusu’nu çalar ve Boru’nun kahramanlarını çağırır."},
+  },
+  locations: [
+    ["rand", "shayolGhulPit", "confirmed"],
+    ["mat", "merrilorBattlefield", "approximate"],
+    ["tam", "merrilorBattlefield", "approximate"],
+    ["furyk-karede", "merrilorBattlefield", "approximate"],
+    ["gerard-arganda", "merrilorBattlefield", "approximate"],
+    ["olver", "merrilorHornShelter", "approximate"],
+    ["elayne", "merrilorRuins", "approximate"],
+    ["birgitte", "merrilorRuins", "approximate"],
+    ["doilin-mellar", "merrilorRuins", "approximate"],
+    ["artur", "merrilorBattlefield", "approximate"],
+    ["mat", "merrilorBattlefield", "approximate"],
+    ["lan", "merrilorBattlefield", "approximate"],
+    ["jahar-narishma", "merrilorBattlefield", "approximate"],
+    ["dannil-lewin", "merrilorBattlefield", "approximate"],
+    ["noal", "merrilorHornShelter", "approximate"],
+    ["olver", "merrilorHornShelter", "approximate"],
+  ],
+  mentions: ["demandred"],
+};

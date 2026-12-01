@@ -8,7 +8,7 @@ import { fetchUniverseBySlug } from "@/lib/api/universes";
 import { fetchWikiEntries } from "@/lib/api/wiki";
 import { getBookSeries } from "@/lib/api/books";
 import { bookSeriesSlugFor } from "@/lib/universes/book-series";
-import { WHEEL_OF_TIME_ATLAS_URL } from "@/lib/universes/wheel-of-time-atlas";
+import { WHEEL_OF_TIME_ATLAS_PATH } from "@/lib/universes/wheel-of-time-atlas";
 import type { WikiEntrySummary, WikiUniverse } from "@/lib/api/types";
 import { ContentCard } from "@/components/ContentCard";
 import { WikiSection } from "@/components/wiki/WikiSection";
@@ -150,7 +150,7 @@ export default async function UniverseDetailPage({
             <p className={styles.sectionNote}>
               <a
                 className={`${styles.sectionLink} ${styles.atlasLink}`}
-                href={WHEEL_OF_TIME_ATLAS_URL}
+                href={WHEEL_OF_TIME_ATLAS_PATH}
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -159,7 +159,7 @@ export default async function UniverseDetailPage({
             </p>
             <iframe
               className={styles.atlasFrame}
-              src="/api/zaman-carki-atlasi"
+              src={WHEEL_OF_TIME_ATLAS_PATH}
               title={t("wheelOfTimeAtlas.title")}
               loading="lazy"
               allowFullScreen

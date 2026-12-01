@@ -1,0 +1,25 @@
+export default {
+  title: "Bir Seçim",
+  place: "towerAesSedaiTesting",
+  summary: "Sınama sırasında görülen yerler fiziksel konum sayılmaz. Nynaeve daha sonra Siyah Kule dışındaki kampa varır.",
+  facts: {
+    "rosil": {"bio": "Sarı Ajah mensubu ve Beyaz Kule’nin yeni Çömezler Sorumlusu.", "name": "Rosil"},
+    "nynaeve": {"bio": "Emond Meydanı’nın eski Hikmeti, Aes Sedai ve şifacı. Rand’la saidin’i arındırmıştır. Myrelle, Nynaeve’in eşi Lan’ın Muhafızlık bağını ona devreder."},
+    "lan": {"bio": "Malkier’in varisi ve Nynaeve’in eşi. Önceden Moiraine’in Muhafızı olan Lan’ın bağı Myrelle’den Nynaeve’e geçer."},
+  },
+  locations: [
+    ["nynaeve", "towerAesSedaiTesting", "confirmed"],
+    ["rosil", "towerAesSedaiTesting", "confirmed"],
+    ["egwene", "towerAesSedaiTesting", "confirmed"],
+    ["saerin-asnobar", "towerAesSedaiTesting", "confirmed"],
+    ["yukiri", "towerAesSedaiTesting", "confirmed"],
+    ["barasine", "towerAesSedaiTesting", "confirmed"],
+    ["romanda", "towerAesSedaiTesting", "confirmed"],
+    ["rubinde", "towerAesSedaiTesting", "confirmed"],
+    ["lelaine-akashi", "towerAesSedaiTesting", "confirmed"],
+    ["seaine-herimon", "towerAesSedaiTesting", "confirmed"],
+    ["nynaeve", "blackTowerEmbassyCamp", "approximate"],
+    ["myrelle", "blackTowerEmbassyCamp", "approximate"],
+  ],
+  mentions: [],
+};

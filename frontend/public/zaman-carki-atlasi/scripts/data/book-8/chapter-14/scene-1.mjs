@@ -1,0 +1,21 @@
+export default {
+  title: "M’hael’in Mesajı",
+  place: "easternIllianCamp",
+  summary: "Torval ve Fedwin, Illian’ın doğusundaki kampta Rand’a haber getirir.",
+  facts: {},
+  locations: [
+    ["rand","easternIllianCamp","approximate"],
+    ["damer-flinn","easternIllianCamp","approximate"],
+    ["jahar-narishma","easternIllianCamp","approximate"],
+    ["torval","easternIllianCamp","approximate"],
+    ["dashiva","easternIllianCamp","approximate"],
+    ["eben-hopwil","easternIllianCamp","approximate"],
+    ["fedwin-morr","easternIllianCamp","approximate"],
+    ["weiramon","easternIllianCamp","approximate"],
+    ["gregorin-den-lushenos","easternIllianCamp","approximate"],
+    ["tolmeran","easternIllianCamp","approximate"],
+    ["semaradrid-maravin","easternIllianCamp","approximate"],
+    ["torval","illianCampDeparture","confirmed","Siyah Kule’ye dönmek üzere ayrılır."],
+  ],
+  mentions: ["saldaea-false-dragon","lews-therin","herid-fel"],
+};

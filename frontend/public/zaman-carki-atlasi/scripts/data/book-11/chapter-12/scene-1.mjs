@@ -1,0 +1,21 @@
+export default {
+  title: "Bir İmalathane",
+  place: "almizarForkrootManufactory",
+  summary: "Perrin ve Tylee, Malden çevresindeki kamptan Almizar’a geçer.",
+  facts: {},
+  locations: [
+    ["perrin", "maldenPerrinCamp", "approximate"],
+    ["fager-neald", "maldenPerrinCamp", "approximate"],
+    ["tallanvor", "maldenPerrinCamp", "approximate"],
+    ["perrin", "almizarForkrootManufactory"],
+    ["tylee-khirgan", "almizarForkrootManufactory"],
+    ["bakayar-mishima", "almizarForkrootManufactory"],
+    ["balwer", "almizarForkrootManufactory"],
+    ["fager-neald", "almizarForkrootManufactory"],
+    ["perrin", "almizarInn"],
+    ["tylee-khirgan", "almizarInn"],
+    ["fager-neald", "almizarInn"],
+    ["bakayar-mishima", "almizarInn"],
+  ],
+  mentions: ["faile", "galina", "aram"],
+};

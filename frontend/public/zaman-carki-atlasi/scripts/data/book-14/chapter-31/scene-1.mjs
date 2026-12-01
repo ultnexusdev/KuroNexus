@@ -1,0 +1,26 @@
+export default {
+  title: "Su Fırtınası",
+  place: "kandorTowerFront",
+  summary: "Kandor’daki görüşme ve Thakan’dar’daki savunma ayrı cephelerdir.",
+  facts: {
+  },
+  locations: [
+    ["egwene", "kandorTowerFront", "approximate"],
+    ["gawyn", "kandorTowerFront", "approximate"],
+    ["egeanin", "kandorTowerFront", "approximate"],
+    ["bayle-domon", "kandorTowerFront", "approximate"],
+    ["min", "kandorTowerFront", "approximate"],
+    ["myrelle", "kandorTowerFront", "approximate"],
+    ["uno", "kandorTowerFront", "approximate"],
+    ["egwene", "kandorBryneTent", "approximate"],
+    ["gawyn", "kandorBryneTent", "approximate"],
+    ["silviana", "kandorBryneTent", "approximate"],
+    ["doesine", "kandorBryneTent", "approximate"],
+    ["saerin-asnobar", "kandorBryneTent", "approximate"],
+    ["yukiri", "kandorBryneTent", "approximate"],
+    ["gareth-bryne", "kandorBryneTent", "approximate"],
+    ["rodel-ituralde", "thakandarValley", "approximate"],
+    ["elyas", "thakandarValley", "approximate"],
+  ],
+  mentions: [],
+};

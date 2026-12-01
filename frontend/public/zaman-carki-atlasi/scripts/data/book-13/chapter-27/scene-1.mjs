@@ -1,0 +1,26 @@
+export default {
+  title: "Saf Tutma Çağrısı",
+  place: "towerReunitedHall",
+  summary: "Meclis ile Amyrlin’in odası ayrı gözlemlerdir.",
+  facts: {
+  },
+  locations: [
+    ["egwene", "towerReunitedHall", "confirmed"],
+    ["silviana", "towerReunitedHall", "confirmed"],
+    ["lelaine-akashi", "towerReunitedHall", "confirmed"],
+    ["romanda", "towerReunitedHall", "confirmed"],
+    ["takima", "towerReunitedHall", "confirmed"],
+    ["ferane", "towerReunitedHall", "confirmed"],
+    ["rubinde", "towerReunitedHall", "confirmed"],
+    ["andaya", "towerReunitedHall", "confirmed"],
+    ["saerin-asnobar", "towerReunitedHall", "confirmed"],
+    ["janya-frende", "towerReunitedHall", "confirmed"],
+    ["doesine", "towerReunitedHall", "confirmed"],
+    ["yukiri", "towerReunitedHall", "confirmed"],
+    ["egwene", "towerEgweneQuarters", "confirmed"],
+    ["silviana", "towerEgweneQuarters", "confirmed"],
+    ["nicola", "towerEgweneQuarters", "confirmed"],
+    ["gawyn", "caemlyn", "reported", "Gawyn’in Caemlyn’de olduğu haberi Beyaz Kule’ye ulaşır."],
+  ],
+  mentions: [],
+};

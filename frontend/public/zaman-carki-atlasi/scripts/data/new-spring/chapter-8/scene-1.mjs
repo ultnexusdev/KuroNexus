@@ -1,0 +1,25 @@
+export default {
+  title: "Dinginlik Kırıntıları",
+  place: "nsOvalLectureHall",
+  summary: "Moiraine sınama çağrısını Kabuledilmişlerin katında alır. Sınama odası sonraki bölümde görülür.",
+  facts: {
+    "aisha-raveneos": {"bio": "Gri Ajah mensubu Aes Sedai. Beyaz Kule’de ders verir.", "name": "Aisha Raveneos", "aliases": ["Aisha"]},
+    "ellid": {"bio": "Moiraine ile sınamaya hazırlanan Kabuledilmişlerden biri.", "name": "Ellid Abareim", "aliases": ["Ellid"]},
+  },
+  locations: [
+    ["moiraine", "nsOvalLectureHall", "confirmed"],
+    ["kerene-nagashi", "nsOvalLectureHall", "confirmed"],
+    ["meilyn-arganya", "nsOvalLectureHall", "confirmed"],
+    ["aisha-raveneos", "nsOvalLectureHall", "confirmed"],
+    ["katerine", "towerAcceptedGallery", "confirmed"],
+    ["sarene-nemdahl", "towerAcceptedGallery", "confirmed"],
+    ["merean", "towerAcceptedGallery", "confirmed"],
+    ["moiraine", "towerAcceptedGallery", "confirmed"],
+    ["siuan", "nsSiuanAcceptedRoom", "confirmed"],
+    ["myrelle", "nsSiuanAcceptedRoom", "confirmed"],
+    ["elaida", "nsSiuanAcceptedRoom", "confirmed"],
+    ["sheriam", "nsSiuanAcceptedRoom", "confirmed"],
+    ["ellid", "nsSiuanAcceptedRoom", "confirmed"],
+  ],
+  mentions: [],
+};

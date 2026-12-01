@@ -6,10 +6,11 @@
 ## Mevcut Aşama
 
 > **ZAMAN ÇARKI ATLASI (1 Aralık 2026).** Zaman Çarkı evren sayfasında,
-> açıklamanın altında yayımlanmış Atlas ve yeni sekmede açma bağlantısı
-> yer alıyor. Atlas, KuroNexus'un site geneli güvenlik politikasını koruyan
-> `/api/zaman-carki-atlasi` yolu üzerinden gömülüyor. Atlas içeriğinin
-> güncellemeleri mevcut Sites projesinden geliyor.
+> açıklamanın altında Atlas ve yeni sekmede açma bağlantısı yer alıyor.
+> Harita, portreler, JavaScript ve bölüm verileri `frontend/public/zaman-carki-atlasi/`
+> altında tutuluyor ve KuroNexus dağıtımıyla sunuluyor. Her iki giriş
+> `/zaman-carki-atlasi/index.html` adresini kullanıyor. İçe aktarılan Sites kaynak
+> sürümü `f108e997efc273fcf6bf76f01826b4dd0c46321c`.
 
 > ✅ **ANİME ARŞİVİ · SİNEMATİK PERDE (28 Ağustos 2026).**
 >

@@ -1,0 +1,28 @@
+export default {
+  title: "Kışın Bir Zambak",
+  place: "caemlynElayneRooms",
+  summary: "Rand, Elayne’in odasında üç kadınla görüşür. Ertesi sabah kafilenin bir bölümü saraydan ayrılmıştır.",
+  facts: {
+    rand: { bio: "Tam al’Thor’un büyüttüğü Yenidendoğan Ejder ve Illian kralı. Janduin ile Tigraine’in oğludur. Alanna’nın Muhafız bağı sürerken Elayne, Aviendha ve Min’in kendisiyle ortak bağ kurmasını kabul eder." },
+    elayne: { bio: "Morgase Trakand’ın kızı ve Andor tahtına talip bir Aes Sedai. Birgitte onun Muhafızı, Aviendha ilk kardeşidir. Aviendha ve Min’le birlikte Rand’a ortak Muhafız bağı kurar." },
+    aviendha: { bio: "Taardad Aiellerinin Dokuz Vadi boyundan eski bir Mızrağın Kızı ve Bilge çırağı. Elayne’in ilk kardeşidir ve onunla ve Min’le birlikte Rand’a ortak Muhafız bağı kurar." },
+  },
+  locations: [
+    ["lan","caemlynNynaeveRooms"],
+    ["nynaeve","caemlynNynaeveRooms"],
+    ["alivia","caemlynKinQuarters"],
+    ["elayne","caemlynElayneRooms"],
+    ["aviendha","caemlynElayneRooms"],
+    ["min","caemlynElayneRooms"],
+    ["rand","caemlynElayneRooms"],
+    ["min","caemlynPalaceCorridors"],
+    ["aviendha","caemlynPalaceCorridors"],
+    ["birgitte","caemlynPalaceCorridors"],
+    ["rand","caemlynAfterDeparture","reported","Saraydan ayrıldıkları anlaşılır. Varış yerleri henüz bilinmiyor.",{"retainReport":true}],
+    ["min","caemlynAfterDeparture","reported","Saraydan ayrıldıkları anlaşılır. Varış yerleri henüz bilinmiyor.",{"retainReport":true}],
+    ["nynaeve","caemlynAfterDeparture","reported","Saraydan ayrıldıkları anlaşılır. Varış yerleri henüz bilinmiyor.",{"retainReport":true}],
+    ["lan","caemlynAfterDeparture","reported","Saraydan ayrıldıkları anlaşılır. Varış yerleri henüz bilinmiyor.",{"retainReport":true}],
+    ["alivia","caemlynAfterDeparture","reported","Saraydan ayrıldıkları anlaşılır. Varış yerleri henüz bilinmiyor.",{"retainReport":true}],
+  ],
+  mentions: ["alanna","zaida-din-parede","moghedien"],
+};

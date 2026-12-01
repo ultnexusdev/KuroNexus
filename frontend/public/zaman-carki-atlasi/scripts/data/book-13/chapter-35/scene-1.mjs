@@ -1,0 +1,25 @@
+export default {
+  title: "Doğru Olan",
+  place: "towerEgweneQuarters",
+  summary: "Beyazköprü ve Lugard, ilgili grupların henüz varmadığı yerlerdir.",
+  facts: {
+  },
+  locations: [
+    ["egwene", "towerEgweneQuarters", "confirmed"],
+    ["siuan", "towerEgweneQuarters", "confirmed"],
+    ["silviana", "towerEgweneQuarters", "confirmed"],
+    ["perrin", "perrinSwordMeadow", "confirmed"],
+    ["faile", "perrinSwordMeadow", "confirmed"],
+    ["alliandre", "perrinSwordMeadow", "confirmed"],
+    ["berelain", "perrinSwordMeadow", "confirmed"],
+    ["morgase", "perrinSwordMeadow", "confirmed"],
+    ["gaul", "perrinSwordMeadow", "confirmed"],
+    ["basel-gill", "perrinSwordMeadow", "confirmed"],
+    ["lini-eltring", "perrinSwordMeadow", "confirmed"],
+    ["galad", "whitecloakJehannahCamp", "confirmed"],
+    ["jaret-byar", "whitecloakJehannahCamp", "confirmed"],
+    ["dain-bornhald", "whitecloakJehannahCamp", "confirmed"],
+    ["harnesh", "whitecloakJehannahCamp", "confirmed"],
+  ],
+  mentions: [],
+};

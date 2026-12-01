@@ -1,0 +1,22 @@
+export default {
+  title: "So Habor’da",
+  place: "soHaborWarehouses",
+  summary: "Perrin’in kafilesi So Habor’a girer, ardından tahıl depolarına gider.",
+  facts: {},
+  locations: [
+    ["perrin", "soHaborGoldenBarge"],
+    ["berelain", "soHaborGoldenBarge"],
+    ["annoura", "soHaborGoldenBarge"],
+    ["fager-neald", "soHaborGoldenBarge"],
+    ["bertain-gallenne", "soHaborGoldenBarge"],
+    ["perrin", "soHaborWarehouses"],
+    ["berelain", "soHaborWarehouses"],
+    ["annoura", "soHaborWarehouses"],
+    ["seonid-traighan", "soHaborWarehouses"],
+    ["balwer", "soHaborTown"],
+    ["masuri-sokawa", "soHaborTown"],
+    ["fager-neald", "soHaborTown"],
+    ["bertain-gallenne", "soHaborTown"],
+  ],
+  mentions: [],
+};

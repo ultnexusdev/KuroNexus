@@ -1,0 +1,118 @@
+export default {
+  title: 'Âşık',
+  place: 'innYard',
+  summary: 'Thom kendini tanıtıyor. Köy Meclisi dağılırken Rand ve Tam çiftliğe dönmek üzere yola çıkıyor.',
+  facts: {
+    thom: {
+      name: 'Thom Merrilin',
+      aliases: ['Thom', 'Gezgin âşık', 'Âşık', 'Ozan', 'Gleeman'],
+      bio: 'Hikâye anlatan, müzik çalan ve gösteriler yapan gezgin bir âşık.',
+    },
+    ewal: {
+      name: 'Ewal Coplin',
+      aliases: ['Ewal'],
+      bio: 'Emond Meydanı’ndan, Coplin ailesine mensup bir köylü.',
+    },
+    bandry: {
+      name: 'Bandry Crawe',
+      aliases: ['Bandry'],
+      bio: 'Samel Crawe’un oğlu, Emond Meydanı’ndan bir genç.',
+    },
+    lem: {
+      name: 'Lem Thane',
+      aliases: ['Lem'],
+      bio: 'Emond Meydanı’nın değirmencisi Jon Thane’in oğlu.',
+    },
+    'green-man': {
+      name: 'Yeşil Adam',
+      aliases: ['Green Man'],
+      kind: 'lore',
+      bio: 'Eski hikâyelerde adı geçen efsanevi bir figür.',
+    },
+    jain: {
+      name: 'Jain Farstrider',
+      aliases: ['Jain', 'Gezgin Jain', 'Jain Uzakgezer'],
+      kind: 'past',
+      bio: 'Yolculukları hikâyelere konu olan gezgin.',
+    },
+    anla: {
+      name: 'Anla',
+      kind: 'lore',
+      bio: 'Eski hikâyelerde yer alan bilge bir danışman.',
+    },
+    jaem: {
+      name: 'Jaem',
+      aliases: ['Dev Avcısı Jaem', 'Jaem the Giant-Slayer'],
+      kind: 'lore',
+      bio: 'Eski hikâyelerdeki dev avcısı.',
+    },
+    susa: {
+      name: 'Susa',
+      kind: 'lore',
+      bio: 'Jain Farstrider öykülerinin kişilerinden biri.',
+    },
+    mara: {
+      name: 'Mara',
+      kind: 'lore',
+      bio: 'Üç budala kralla ilgili eski hikâyenin kahramanı.',
+    },
+    lenn: {
+      name: 'Lenn',
+      kind: 'lore',
+      bio: 'Eski bir hikâyede aya yolculuk eden efsane kişisi.',
+    },
+    salya: {
+      name: 'Salya',
+      kind: 'lore',
+      bio: 'Eski hikâyelerde Lenn’in kızı.',
+    },
+    mosk: {
+      name: 'Mosk',
+      kind: 'lore',
+      bio: 'Kraliçe Elsbet’le savaşı anlatılan efsanevi dev.',
+    },
+    elsbet: {
+      name: 'Elsbet',
+      aliases: ['Kraliçe Elsbet'],
+      kind: 'lore',
+      bio: 'Dev Mosk’la ilgili efsanede adı geçen kraliçe.',
+    },
+    materese: {
+      name: 'Materese',
+      aliases: ['Şifacı Materese'],
+      kind: 'lore',
+      bio: 'Eski hikâyelerin şifacılarından biri.',
+    },
+    karil: {
+      name: 'Karil',
+      kind: 'lore',
+      bio: 'Horlayan kocasıyla ilgili bir halk hikâyesinin kahramanı.',
+    },
+    darith: {
+      name: 'Kral Darith',
+      aliases: ['Darith'],
+      kind: 'lore',
+      bio: 'Eski hikâyelerde adı geçen bir kral.',
+    },
+  },
+  locations: [
+    ['rand', 'quarry', 'approximate', 'Tam’la birlikte köyden çiftliğe dönüyor.'],
+    ['tam', 'quarry', 'approximate', 'Rand ve Bela’yla çiftliğe dönüyor.'],
+    ['thom', 'innYard'],
+    ['mat', 'innYard'],
+    ['perrin', 'innYard'],
+    ['egwene', 'village', 'confirmed', 'Nynaeve’nin ardından hanın önünden ayrılıyor.'],
+    ['nynaeve', 'village', 'confirmed', 'Köy Meclisi’yle konuşmasının ardından handan ayrılıyor.'],
+    ['bran', 'innYard'],
+    ['cenn', 'innYard'],
+    ['moiraine', 'village', 'confirmed', 'Thom’la konuştuktan sonra Lan’le birlikte hanın önünden ayrılıyor.'],
+    ['lan', 'village', 'confirmed', 'Moiraine’le birlikte hanın önünden ayrılıyor.'],
+    ['hu', 'stables'],
+    ['tad', 'stables'],
+  ],
+  mentions: [
+    'peddler', 'ewal', 'bandry', 'lem', 'artur', 'green-man', 'jain',
+    'anla', 'jaem', 'susa', 'mara', 'lenn', 'salya', 'mosk', 'elsbet', 'materese',
+    'karil', 'darith',
+  ],
+};

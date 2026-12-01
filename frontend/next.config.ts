@@ -1,6 +1,6 @@
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
-import { WHEEL_OF_TIME_ATLAS_URL } from "./lib/universes/wheel-of-time-atlas";
+import { WHEEL_OF_TIME_ATLAS_PATH } from "./lib/universes/wheel-of-time-atlas";
 
 const withNextIntl = createNextIntlPlugin("./lib/i18n/request.ts");
 
@@ -273,7 +273,7 @@ const nextConfig: NextConfig = {
        */
       { source: "/api/music-player", headers: PLAYER_SECURITY_HEADERS },
       {
-        source: "/api/zaman-carki-atlasi",
+        source: WHEEL_OF_TIME_ATLAS_PATH,
         headers: [
           {
             key: "Content-Security-Policy",
@@ -282,8 +282,9 @@ const nextConfig: NextConfig = {
               "base-uri 'none'",
               "form-action 'none'",
               "frame-ancestors 'self'",
-              "style-src 'unsafe-inline'",
-              `frame-src ${new URL(WHEEL_OF_TIME_ATLAS_URL).origin}`,
+              "script-src 'self'",
+              "style-src 'self'",
+              "img-src 'self' data:",
             ].join("; "),
           },
           { key: "X-Frame-Options", value: "SAMEORIGIN" },
@@ -325,6 +326,11 @@ const nextConfig: NextConfig = {
    */
   async redirects() {
     return [
+      {
+        source: "/api/zaman-carki-atlasi",
+        destination: WHEEL_OF_TIME_ATLAS_PATH,
+        permanent: true,
+      },
       // Salon kapısı
       { source: "/dark-stories/category/spor", destination: "/spor", statusCode: 301 },
       { source: "/en/dark-stories/category/spor", destination: "/en/spor", statusCode: 301 },

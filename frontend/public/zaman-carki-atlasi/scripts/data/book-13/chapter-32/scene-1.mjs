@@ -1,0 +1,25 @@
+export default {
+  title: "Işık Fırtınası",
+  place: "maradonCity",
+  summary: "Maradon’daki gözlemlerden sonra Rand’ın grubu yeniden Tear Taşı’ndadır.",
+  facts: {
+    "alsalam": {"bio": "Arad Doman kralı. Cadsuane ve yanındakiler onu bulup Tear Taşı’na getirir.", "name": "Kral Alsalam", "aliases": ["Alsalam"]},
+    "vram-torkumen": {"bio": "Maradon’da kraliçe adına yetki kullanan Saldaealı soylu ve Karanlıkdostu."},
+  },
+  locations: [
+    ["rodel-ituralde", "maradonCity", "confirmed"],
+    ["davram-bashere", "maradonCity", "confirmed"],
+    ["naeff", "maradonCity", "confirmed"],
+    ["vram-torkumen", "maradonCity", "confirmed"],
+    ["rand", "maradonWalls", "confirmed"],
+    ["rand", "tearStoneWelcome", "confirmed"],
+    ["min", "tearStoneWelcome", "confirmed"],
+    ["rodel-ituralde", "tearStoneWelcome", "confirmed"],
+    ["davram-bashere", "tearStoneWelcome", "confirmed"],
+    ["damer-flinn", "tearStoneWelcome", "confirmed"],
+    ["cadsuane", "tearStoneWelcome", "confirmed"],
+    ["merise", "tearStoneWelcome", "confirmed"],
+    ["alsalam", "tearStoneWelcome", "confirmed"],
+  ],
+  mentions: ["yoeli"],
+};

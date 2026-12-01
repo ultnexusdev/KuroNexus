@@ -1,0 +1,37 @@
+export default {
+  title: 'Toh Meseleleri',
+  place: 'caemlynRandRooms',
+  summary: 'Rand, Aviendha ve Melaine Cairhien’den Caemlyn’e geçer.',
+  facts: {
+    edarra: {
+      name: 'Edarra',
+      bio: 'Neder Shiande Aiellerinden bir Bilge.',
+    },
+  },
+  locations: [
+    ['rand', 'cairhienSunPalaceQuarters'],
+    ['sulin', 'cairhienSunPalaceQuarters'],
+    ['aviendha', 'cairhienSunPalaceQuarters'],
+    ['amys', 'cairhienSunPalaceQuarters'],
+    ['bair', 'cairhienSunPalaceQuarters'],
+    ['melaine', 'cairhienSunPalaceQuarters'],
+    ['sorilea', 'cairhienSunPalaceQuarters'],
+    ['edarra', 'cairhienSunPalaceQuarters'],
+    ['berelain', 'cairhienSunPalaceQuarters'],
+    ['colavaere', 'cairhienSunPalaceQuarters'],
+    ['dobraine', 'cairhienSunPalaceQuarters'],
+    ['maringil', 'cairhienSunPalaceQuarters'],
+    ['selande', 'cairhienSunPalaceQuarters'],
+    ['meilan', 'cairhienSunPalaceQuarters'],
+    ['jalani', 'caemlynThroneRoom'],
+    ['rand', 'caemlynRandRooms'],
+    ['aviendha', 'caemlynRandRooms'],
+    ['sulin', 'caemlynPalaceCorridors'],
+    ['liah', 'caemlynPalaceCorridors'],
+    ['melaine', 'caemlynPalace'],
+  ],
+  mentions: [
+    'mangin', 'perrin', 'mat', 'bael', 'alanna', 'elayne', 'moiraine', 'lanfear',
+    'lews-therin',
+  ],
+};

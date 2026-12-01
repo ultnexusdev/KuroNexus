@@ -1,0 +1,26 @@
+export default {
+  title: "Bir Tepenin Kaybı",
+  place: "kandorTowerHill",
+  summary: "Mat nehir geçidinden sonra Seanchan komuta noktasına döner.",
+  facts: {
+  },
+  locations: [
+    ["egwene", "kandorTowerHill", "approximate"],
+    ["gawyn", "kandorTowerHill", "approximate"],
+    ["egeanin", "kandorTowerHill", "approximate"],
+    ["lan", "tarwinCamp", "approximate"],
+    ["agelmar", "tarwinCamp", "approximate"],
+    ["andere", "tarwinCamp", "approximate"],
+    ["kaisel", "tarwinCamp", "approximate"],
+    ["mat", "arafelFord", "approximate"],
+    ["tylee-khirgan", "arafelFord", "approximate"],
+    ["mat", "arafelSeanchanCamp", "approximate"],
+    ["tuon", "arafelSeanchanCamp", "approximate"],
+    ["selucia", "arafelSeanchanCamp", "approximate"],
+    ["min", "arafelSeanchanCamp", "approximate"],
+    ["galgan", "arafelSeanchanCamp", "approximate"],
+    ["furyk-karede", "arafelSeanchanCamp", "approximate"],
+    ["tenobia", "tarwinsGap", "reported", "Tenobia’nın ölüm haberi komuta çadırına ulaşır.", {"retainReport": true}],
+  ],
+  mentions: ["tenobia"],
+};

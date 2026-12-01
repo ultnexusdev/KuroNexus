@@ -1,0 +1,27 @@
+export default {
+  title: "Niyetleri Sorgulamak",
+  place: "perrinMovingCamp",
+  summary: "Kamp toplantısında tartışılan güzergâhlar henüz gözlem değildir.",
+  facts: {
+  },
+  locations: [
+    ["morgase", "perrinMovingCamp", "confirmed"],
+    ["tallanvor", "perrinMovingCamp", "confirmed"],
+    ["perrin", "perrinMovingCamp", "confirmed"],
+    ["elyas", "perrinMovingCamp", "confirmed"],
+    ["tam", "perrinMovingCamp", "confirmed"],
+    ["balwer", "perrinMovingCamp", "confirmed"],
+    ["jur-grady", "perrinMovingCamp", "confirmed"],
+    ["seonid-traighan", "perrinMovingCamp", "confirmed"],
+    ["masuri-sokawa", "perrinMovingCamp", "confirmed"],
+    ["annoura", "perrinMovingCamp", "confirmed"],
+    ["berelain", "perrinMovingCamp", "confirmed"],
+    ["alliandre", "perrinMovingCamp", "confirmed"],
+    ["bertain-gallenne", "perrinMovingCamp", "confirmed"],
+    ["gerard-arganda", "perrinMovingCamp", "confirmed"],
+    ["aravine-carnel", "perrinMovingCamp", "confirmed"],
+    ["nevarin", "perrinMovingCamp", "confirmed"],
+    ["edarra", "perrinMovingCamp", "confirmed"],
+  ],
+  mentions: [],
+};

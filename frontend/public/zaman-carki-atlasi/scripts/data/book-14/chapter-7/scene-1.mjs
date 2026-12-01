@@ -1,0 +1,28 @@
+export default {
+  title: "Tam Ortasına",
+  place: "merrilorRulersPavilion",
+  summary: "Loial’ın anlattığı evlilik, Erith için yeni konum kaydı oluşturmaz.",
+  facts: {
+    "loial": {"bio": "Stedding Shangtai’den bir Ogier. Yol Kapıları’nı ve Ogier tarihini bilir. Erith’le evlenir."},
+    "erith": {"bio": "Ogier ve Loial’in eşi."},
+  },
+  locations: [
+    ["elayne", "merrilorRulersPavilion", "approximate"],
+    ["perrin", "merrilorRulersPavilion", "approximate"],
+    ["rhuarc", "merrilorRulersPavilion", "approximate"],
+    ["gareth-bryne", "merrilorRulersPavilion", "approximate"],
+    ["agelmar", "merrilorRulersPavilion", "approximate"],
+    ["davram-bashere", "merrilorRulersPavilion", "approximate"],
+    ["rodel-ituralde", "merrilorRulersPavilion", "approximate"],
+    ["tenobia", "merrilorRulersPavilion", "approximate"],
+    ["birgitte", "merrilorRulersPavilion", "approximate"],
+    ["loial", "merrilorRulersPavilion", "approximate"],
+    ["haman", "merrilorRulersPavilion", "approximate"],
+    ["covril", "merrilorRulersPavilion", "approximate"],
+    ["faile", "merrilorRulersPavilion", "approximate"],
+    ["lan", "tarwinsGap", "confirmed"],
+    ["bulen", "tarwinsGap", "confirmed"],
+    ["easar", "tarwinsGap", "confirmed"],
+  ],
+  mentions: ["erith"],
+};

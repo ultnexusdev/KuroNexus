@@ -1,0 +1,61 @@
+export default {
+  title: 'Mektuplar',
+  place: 'caemlynRandRooms',
+  summary: 'Rand Cairhien’den Caemlyn’e döner. Deniz Halkı’nın iki mektubunda farklı görüşme talepleri vardır.',
+  facts: {
+    'zaida-din-parede': {
+      name: 'Zaida din Parede Karakanat',
+      aliases: ['Zaida', 'Zaida din Parede Blackwing'],
+      bio: 'Deniz Halkı’nın Catelar klanının Dalga Hanımı.',
+    },
+    arathelle: {
+      name: 'Leydi Arathelle',
+      aliases: ['Arathelle'],
+      bio: 'Andor’un önde gelen soylularından biri. Gaebril’e karşı duranlar arasındadır.',
+    },
+    anaiyella: {
+      name: 'Leydi Anaiyella',
+      aliases: ['Anaiyella'],
+      bio: 'Rand’ın Cairhien’de temas kurduğu Tearlı soylulardan biri.',
+    },
+    alliandre: {
+      name: 'Kraliçe Alliandre Maritha Kigarin',
+      aliases: ['Alliandre', 'Alliandre Maritha Kigarin', 'Işığın Kutsanmışı'],
+      bio: 'Ghealdan kraliçesi. Ülkesinde Masema’nın ve Beyazpelerinlerin etkisi artarken Rand’a bir mektup gönderir.',
+    },
+    sulin: {
+      bio: 'Rhuidean’daki Kızların Çatısı’nın eski çatıhanımı ve Rand’ın çevresindeki kıdemli Mızrağın Kızı. Toh’unu yerine getirmek için sarayda hizmet eder.',
+    },
+    'jahar-narishma': {
+      name: 'Jahar Narishma',
+      aliases: ['Jahar', 'Narishma'],
+      bio: 'Mazrim Taim’in Rand’a haber verdiği yeni Tek Güç öğrencisi.',
+    },
+  },
+  locations: [
+    ['rand', 'cairhienSunPalaceQuarters'],
+    ['berelain', 'cairhienSunPalaceQuarters'],
+    ['rhuarc', 'cairhienSunPalaceQuarters'],
+    ['idrien-tarsin', 'cairhienSunPalaceQuarters'],
+    ['meilan', 'cairhienSunPalaceQuarters'],
+    ['maringil', 'cairhienSunPalaceQuarters'],
+    ['colavaere', 'cairhienSunPalaceQuarters'],
+    ['anaiyella', 'cairhienSunPalaceQuarters'],
+    ['amys', 'cairhienSunPalaceQuarters'],
+    ['bair', 'cairhienSunPalaceQuarters'],
+    ['sorilea', 'cairhienSunPalaceQuarters'],
+    ['rand', 'caemlynRandRooms'],
+    ['aviendha', 'caemlynRandRooms'],
+    ['nandera', 'caemlynRandRooms'],
+    ['jalani', 'caemlynRandRooms'],
+    ['reene-harfor', 'caemlynRandRooms'],
+    ['sulin', 'caemlynRandRooms'],
+    ['saldaea-false-dragon', 'caemlynRandRooms'],
+    ['peddler', 'caemlynBelmanHouse'],
+    ['zaida-din-parede', 'caemlynSeaFolkInn', 'reported', 'Caemlyn’deki heyetin mektubu Zaida’nın adını taşır.', { retainReport: true }],
+  ],
+  mentions: [
+    'lews-therin', 'alanna', 'thom', 'herid-fel', 'harine-din-togara', 'zaida-din-parede', 'pelivar', 'arathelle',
+    'davram-bashere', 'alliandre', 'masema', 'jahar-narishma', 'sammael',
+  ],
+};

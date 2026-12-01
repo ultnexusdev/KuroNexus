@@ -1,0 +1,22 @@
+export default {
+  title: "Kanun",
+  place: "armahnSalidarCamp",
+  summary: "Egwene kampa dönünce Salidar Meclisi’ni toplar. Elaida’ya karşı savaş ilanı oylanır.",
+  facts: {},
+  locations: [
+    ["egwene","armahnSalidarCamp","approximate"],
+    ["sheriam","armahnSalidarCamp","approximate"],
+    ["siuan","armahnSalidarCamp","approximate"],
+    ["gareth-bryne","armahnSalidarCamp","approximate"],
+    ["uno","armahnSalidarCamp","approximate"],
+    ["delana","armahnSalidarCamp","approximate"],
+    ["arangar","armahnSalidarCamp","approximate"],
+    ["romanda","armahnSalidarCamp","approximate"],
+    ["lelaine-akashi","armahnSalidarCamp","approximate"],
+    ["chesa","armahnSalidarCamp","approximate"],
+    ["janya-frende","armahnSalidarCamp","approximate"],
+    ["takima","armahnSalidarCamp","approximate"],
+    ["moria-karentanis","armahnSalidarCamp","approximate"],
+  ],
+  mentions: ["elaida","logain","gawyn","pelivar","arathelle","aemlyn"],
+};

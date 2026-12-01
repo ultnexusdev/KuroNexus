@@ -1,0 +1,23 @@
+export default {
+  title: "Çaydaki Bal",
+  place: "towerNoviceRooms",
+  summary: "Egwene, Beyaz Kule’de acemi derslerine katılır, Leane’in hücresine gider ve Beonin’le görüşür.",
+  facts: {},
+  locations: [
+    ["egwene", "towerSilvianaRoom"],
+    ["silviana", "towerSilvianaRoom"],
+    ["egwene", "towerKitchens"],
+    ["laras", "towerKitchens"],
+    ["egwene", "towerLeaneCell"],
+    ["leane", "towerLeaneCell"],
+    ["nicola", "towerNoviceRooms"],
+    ["egwene", "towerCorridors"],
+    ["beonin", "towerCorridors"],
+    ["alviarin", "towerCorridors"],
+    ["mattin-stepaneos", "towerCorridors"],
+    ["pevara", "towerCorridors"],
+    ["doesine", "towerCorridors"],
+    ["bennae", "towerCorridors"],
+  ],
+  mentions: ["areina", "meidani", "shemerin"],
+};

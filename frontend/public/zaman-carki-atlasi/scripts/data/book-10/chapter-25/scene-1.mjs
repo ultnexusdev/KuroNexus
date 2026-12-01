@@ -1,0 +1,23 @@
+export default {
+  title: "Mücevher Takma Vakti",
+  place: "soHaborRoad",
+  summary: "Perrin ve yanındakiler So Habor yakınlarına geçer. Aram ile Dannil ordugâhta kalır.",
+  facts: {},
+  locations: [
+    ["perrin", "maldenPerrinCamp", "approximate"],
+    ["berelain", "maldenPerrinCamp", "approximate"],
+    ["gerard-arganda", "maldenPerrinCamp", "approximate"],
+    ["aram", "maldenPerrinCamp", "approximate"],
+    ["dannil-lewin", "maldenPerrinCamp", "approximate"],
+    ["lamgwin", "maldenPerrinCamp", "approximate"],
+    ["perrin", "soHaborRoad", "approximate"],
+    ["berelain", "soHaborRoad", "approximate"],
+    ["annoura", "soHaborRoad", "approximate"],
+    ["masuri-sokawa", "soHaborRoad", "approximate"],
+    ["seonid-traighan", "soHaborRoad", "approximate"],
+    ["balwer", "soHaborRoad", "approximate"],
+    ["fager-neald", "soHaborRoad", "approximate"],
+    ["bertain-gallenne", "soHaborRoad", "approximate"],
+  ],
+  mentions: ["faile", "gaul", "sulin", "masema"],
+};

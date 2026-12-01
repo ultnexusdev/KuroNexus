@@ -1,0 +1,25 @@
+export default {
+  title: "Hinderstap’ta Gece",
+  place: "hinderstapEscapeCamp",
+  summary: "Kasabaya ertesi sabah Mat ve Thom döner. Diğerlerinin son gözlemi yamaçtadır.",
+  facts: {
+  },
+  locations: [
+    ["mat", "hinderstapEscapeCamp", "approximate"],
+    ["talmanes", "hinderstapEscapeCamp", "approximate"],
+    ["harnan", "hinderstapEscapeCamp", "approximate"],
+    ["delarn", "hinderstapEscapeCamp", "approximate"],
+    ["thom", "hinderstapEscapeCamp", "approximate"],
+    ["joline", "hinderstapEscapeCamp", "approximate"],
+    ["edesina", "hinderstapEscapeCamp", "approximate"],
+    ["teslyn", "hinderstapEscapeCamp", "approximate"],
+    ["blaeric", "hinderstapEscapeCamp", "approximate"],
+    ["fen", "hinderstapEscapeCamp", "approximate"],
+    ["barlden", "hinderstapTown", "approximate"],
+    ["mat", "hinderstapTown", "approximate"],
+    ["thom", "hinderstapTown", "approximate"],
+    ["mat", "hinderstapExitRoad", "approximate"],
+    ["thom", "hinderstapExitRoad", "approximate"],
+  ],
+  mentions: [],
+};

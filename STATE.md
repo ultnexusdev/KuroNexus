@@ -5,6 +5,13 @@
 
 ## Mevcut Aşama
 
+> **GALATASARAY MAÇ MERKEZİ (1 Aralık 2026).** Galatasaray görünümü
+> tribün görseli, maç kartları ve sayfa içi bölüm navigasyonuyla yenilendi.
+> Kadro kartları ad ve forma numarasıyla filtrelenebiliyor. Fikstür ve
+> puan durumu mevcut veri katmanını kullanıyor. Batrakov kartı kadro
+> yanıtından geliyor. RAMS Park fotoğrafları ve mevcut dönem arşivi
+> Galatasaray sayfasında ayrı görsel bölümlerde sunuluyor.
+
 > **ZAMAN ÇARKI ATLASI (1 Aralık 2026).** Zaman Çarkı evren sayfasında,
 > açıklamanın altında Atlas ve yeni sekmede açma bağlantısı yer alıyor.
 > Harita, portreler, JavaScript ve bölüm verileri `frontend/public/zaman-carki-atlasi/`

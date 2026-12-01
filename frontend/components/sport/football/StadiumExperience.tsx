@@ -29,6 +29,7 @@ export function StadiumExperience({
   club,
   curatorScenes,
   labels,
+  gallery = false,
 }: {
   club: ClubIdentity;
   /**
@@ -39,6 +40,7 @@ export function StadiumExperience({
    */
   curatorScenes: string[];
   labels: StadiumLabels;
+  gallery?: boolean;
 }) {
   const scenes =
     curatorScenes.length > 0
@@ -64,7 +66,7 @@ export function StadiumExperience({
   ].filter((f): f is { label: string; value: string } => f !== null);
 
   return (
-    <section className={styles.experience} aria-label={labels.title}>
+    <section className={gallery ? `${styles.experience} ${styles.gallery}` : styles.experience} aria-label={labels.title}>
       <header className={styles.intro}>
         <p className={shell.eyebrow}>{labels.eyebrow}</p>
         <h2 className={`${shell.display} ${shell.title} ${styles.title}`}>
@@ -97,7 +99,7 @@ export function StadiumExperience({
                 src={apiUrl(scene)}
                 alt={`${club.stadium ?? club.name} — ${index + 1}`}
                 fill
-                sizes="100vw"
+                sizes={gallery ? "(max-width: 700px) 90vw, 48vw" : "100vw"}
                 className={styles.photo}
                 /* Karar ham yoldan (PersonHall deseni): /uploads dışı adres
                    optimizer'ı atlar, sayfa çökmez. */

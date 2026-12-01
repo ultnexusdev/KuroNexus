@@ -517,3 +517,75 @@
     transition: none !important;
   }
 }
+
+.galatasarayHero {
+  min-height: clamp(19rem, 41vw, 38rem);
+  padding: clamp(1.75rem, 5vw, 4rem) var(--sp-gutter);
+  border-bottom: 2px solid var(--gs-brand-red);
+}
+
+.galatasarayHero .body { gap: .8rem; }
+.galatasarayHero .backdrop {
+  filter: saturate(.95) brightness(.93);
+  object-position: 67% 47%;
+  animation: none;
+  transform: none;
+}
+.galatasarayHero .veil {
+  background:
+    linear-gradient(90deg, var(--sport-ink), color-mix(in srgb, var(--sport-ink) 62%, transparent) 38%, transparent 72%),
+    linear-gradient(0deg, color-mix(in srgb, var(--sport-ink) 86%, transparent), transparent 48%);
+}
+.galatasarayHero .lights { opacity: .35; }
+.galatasarayHero .name {
+  margin: 0;
+  font-size: clamp(2.65rem, 8.6vw, 7.75rem);
+  letter-spacing: -.04em;
+}
+.galatasarayHero .nicknames {
+  color: var(--gs-cream);
+  font-size: .82rem;
+  letter-spacing: .12em;
+}
+.clubCrest { width: clamp(2.6rem, 5vw, 4rem); height: auto; object-fit: contain; }
+
+.matchCenter {
+  padding: clamp(.95rem, 2.8vw, 2rem) var(--sp-gutter);
+  background: linear-gradient(110deg, color-mix(in srgb, var(--gs-brand-red) 14%, var(--sport-ink)), var(--sport-ink) 72%);
+  border-bottom: 1px solid var(--sport-line);
+  scroll-margin-top: calc(var(--sp-header) + 4rem);
+}
+.matchCenter .body { gap: .85rem; }
+.matchCenter .split {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(.65rem, 2vw, 1.25rem);
+  align-items: stretch;
+  border: 0;
+  padding: 0;
+}
+.matchCenter .last, .matchCenter .next {
+  display: grid;
+  align-content: start;
+  gap: .6rem;
+  padding: clamp(.85rem, 2.5vw, 1.55rem);
+  border: 1px solid var(--sport-line);
+  border-radius: .65rem;
+  background: var(--surface);
+}
+.matchCenter .last { border-top: 2px solid var(--gs-brand-red); }
+.matchCenter .next { border-top: 2px solid var(--gs-brand-yellow); }
+.matchCenter .blockLabel { color: var(--gs-brand-yellow); font-size: .75rem; margin: 0; }
+.matchCenter .score { font-size: clamp(2.8rem, 6.5vw, 5rem); }
+.matchCenter .nextTeams { margin: 0; flex-flow: row wrap; align-items: center; gap: .35rem .65rem; }
+.matchCenter .meta, .matchCenter .noKickoff { color: var(--text-secondary); margin: 0; }
+.matchCenter .form { border: 0; padding-top: .45rem; }
+.matchCenter .formList { gap: .5rem 1rem; margin-top: .45rem; }
+
+@media (max-width: 650px) {
+  .galatasarayHero .backdrop { object-position: 60% 46%; }
+  .galatasarayHero .veil {
+    background: linear-gradient(15deg, var(--sport-ink), color-mix(in srgb, var(--sport-ink) 50%, transparent) 54%, transparent 90%);
+  }
+  .matchCenter .split { grid-template-columns: minmax(0, 1fr); }
+  .matchCenter .last + .next { margin: 0; }
+}

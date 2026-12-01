@@ -468,3 +468,14 @@
     transition: none !important;
   }
 }
+
+.galatasaray:has(input[value="cards"]:checked) .cards {
+  display: block;
+  background: transparent;
+  border: 0;
+}
+.galatasaray:has(input[value="pitch"]:checked) .cards { display: none; }
+.galatasaray:has(input[value="cards"]:checked) .pitch { display: none; }
+.galatasaray .lineList { flex-wrap: wrap; min-width: 0; gap: .7rem; }
+.galatasaray .pin { flex: 0 0 5.6rem; max-width: 5.6rem; }
+.galatasaray .pinName { overflow-wrap: anywhere; }

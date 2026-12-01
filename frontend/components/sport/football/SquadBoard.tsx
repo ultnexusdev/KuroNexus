@@ -4,6 +4,8 @@ import type { LiveSquadPlayer } from "@/lib/api/football-live";
 import { Reveal } from "@/components/sport/Reveal";
 import shell from "@/app/[locale]/spor/layout.module.css";
 import styles from "./SquadBoard.module.css";
+import gs from "./Galatasaray.module.css";
+import { GalatasarayRosterFilter } from "./GalatasarayRosterFilter";
 
 /**
  * Kadro — iki görünüm: SAHA ve KARTLAR.
@@ -30,6 +32,10 @@ import styles from "./SquadBoard.module.css";
  * "bu site eksik" hissi verirdi, gerekçeli boşluk vermiyor.
  */
 
+const BATRAKOV_ID = "gs:3740";
+const BATRAKOV_PORTRAIT = "/sport/galatasaray/batrakov.webp";
+const BATRAKOV_PROFILE = "https://www.galatasaray.org/p/83-aleksei-batrakov/3740";
+
 const LINES = ["Goalkeeper", "Defender", "Midfielder", "Attacker"] as const;
 type Line = (typeof LINES)[number];
 
@@ -48,16 +54,20 @@ export function SquadBoard({
   squad,
   labels,
   unavailableReason,
+  galatasaray,
 }: {
   squad: LiveSquadPlayer[];
   labels: SquadLabels;
   /** Veri yoksa gösterilecek gerekçe; null ise bölüm normal çiziliyor. */
   unavailableReason: string | null;
+  galatasaray?: { search: string; empty: string; transfer: string; announcement: string; clubProfile: string };
 }) {
+  const batrakov = galatasaray ? squad.find((player) => player.id === BATRAKOV_ID) : undefined;
+
   return (
-    <Reveal as="section" className={styles.section}>
+    <Reveal as="section" className={galatasaray ? `${styles.section} ${styles.galatasaray}` : styles.section}>
       <header className={styles.head}>
-        <h2 className={`${shell.display} ${shell.title}`}>{labels.squad}</h2>
+        <h2 id={galatasaray ? "gs-kadro" : undefined} className={`${shell.display} ${shell.title}`}>{labels.squad}</h2>
 
         {squad.length > 0 ? (
           <fieldset className={styles.modes}>
@@ -67,7 +77,7 @@ export function SquadBoard({
                 type="radio"
                 name="squad-view"
                 value="pitch"
-                defaultChecked
+                defaultChecked={!galatasaray}
                 className={styles.srOnly}
               />
               <span>{labels.pitchView}</span>
@@ -77,6 +87,7 @@ export function SquadBoard({
                 type="radio"
                 name="squad-view"
                 value="cards"
+                defaultChecked={Boolean(galatasaray)}
                 className={styles.srOnly}
               />
               <span>{labels.cardView}</span>
@@ -84,6 +95,23 @@ export function SquadBoard({
           </fieldset>
         ) : null}
       </header>
+
+      {galatasaray && batrakov ? (
+        <aside className={gs.transfer} aria-labelledby="gs-transfer">
+          <div className={gs.transferPhoto}>
+            <Image src={BATRAKOV_PORTRAIT} alt="" width={128} height={128} sizes="128px" unoptimized />
+          </div>
+          <div>
+            <p className={shell.eyebrow}>{galatasaray.transfer}</p>
+            <h3 id="gs-transfer">{batrakov.name}</h3>
+            <p>{[labels.line.Midfielder, batrakov.shirtNumber].filter((value) => value !== null).join(" · ")}</p>
+            <div className={gs.transferLinks}>
+              <a href={BATRAKOV_PROFILE} target="_blank" rel="noopener noreferrer">{galatasaray.clubProfile}</a>
+              <a href="https://kap.org.tr/tr/Bildirim/1653724" target="_blank" rel="noopener noreferrer">{galatasaray.announcement}</a>
+            </div>
+          </div>
+        </aside>
+      ) : null}
 
       {squad.length === 0 ? (
         <div className={styles.unavailable}>
@@ -108,7 +136,7 @@ export function SquadBoard({
                   <ul className={styles.lineList}>
                     {players.map((player) => (
                       <li key={player.id} className={styles.pin}>
-                        <PlayerPin player={player} labels={labels} />
+                        <PlayerPin player={player} labels={labels} featured={Boolean(galatasaray) && player.id === BATRAKOV_ID} />
                       </li>
                     ))}
                   </ul>
@@ -127,7 +155,7 @@ export function SquadBoard({
                     .filter((p) => lineOf(p.position) === null)
                     .map((player) => (
                       <li key={player.id} className={styles.pin}>
-                        <PlayerPin player={player} labels={labels} />
+                        <PlayerPin player={player} labels={labels} featured={Boolean(galatasaray) && player.id === BATRAKOV_ID} />
                       </li>
                     ))}
                 </ul>
@@ -136,13 +164,24 @@ export function SquadBoard({
           </div>
 
           {/* ---- KARTLAR ---- */}
-          <ul className={styles.cards}>
+          {galatasaray ? (
+            <div className={styles.cards}>
+              <GalatasarayRosterFilter search={galatasaray.search} empty={galatasaray.empty}
+                groups={[...LINES, "other" as const].map((line) => ({
+                  label: labels.line[line],
+                  players: squad.filter(p => (lineOf(p.position) ?? "other") === line).map(player => ({
+                    id: player.id, name: player.name, number: player.shirtNumber,
+                    card: <PlayerCard player={player} labels={labels} compact />,
+                  })),
+                }))} />
+            </div>
+          ) : <ul className={styles.cards}>
             {squad.map((player) => (
               <li key={player.id} className={styles.cardItem}>
                 <PlayerCard player={player} labels={labels} />
               </li>
             ))}
-          </ul>
+          </ul>}
         </div>
       )}
     </Reveal>
@@ -153,19 +192,22 @@ export function SquadBoard({
 function PlayerPin({
   player,
   labels,
+  featured,
 }: {
   player: LiveSquadPlayer;
   labels: SquadLabels;
+  featured: boolean;
 }) {
+  const photo = featured ? BATRAKOV_PORTRAIT : player.photo ? apiUrl(player.photo) : null;
   return (
     <div className={styles.pinBody} tabIndex={0}>
-      {player.photo ? (
+      {photo ? (
         /* next/image'e 2026-08-22'de çevrildi: portreler backend'e indirilen
            /uploads/football/players/* dosyaları ve ham <img> orijinali
            indiriyordu. Kutu 40-56 px'lik daire (.pinPhoto) — sizes sabit px,
            ev kuralı (bkz. next.config.ts vw tuzağı). */
         <Image
-          src={apiUrl(player.photo)}
+          src={photo}
           alt=""
           width={112}
           height={112}
@@ -217,13 +259,76 @@ function PlayerPin({
 function PlayerCard({
   player,
   labels,
+  compact = false,
 }: {
   player: LiveSquadPlayer;
   labels: SquadLabels;
+  compact?: boolean;
 }) {
   const hasStats =
     player.season &&
     Object.values(player.season).some((v) => v !== null && v !== undefined);
+
+  const details = hasStats && player.season ? (
+    <div className={compact ? gs.rosterProfile : styles.cardBack}>
+      {!compact && <p className={`${shell.eyebrow} ${styles.cardBackTitle}`}>{labels.seasonStats}</p>}
+      <dl className={styles.cardStats}>
+        <Stat label={labels.stat.appearances} value={player.season.appearances} />
+        <Stat label={labels.stat.minutes} value={player.season.minutes} />
+        <Stat label={labels.stat.goals} value={player.season.goals} />
+        <Stat label={labels.stat.assists} value={player.season.assists} />
+        <Stat label={labels.stat.yellow} value={player.season.yellowCards} />
+        <Stat label={labels.stat.red} value={player.season.redCards} />
+      </dl>
+    </div>
+  ) : hasProfile(player) ? (
+    <div className={compact ? gs.rosterProfile : styles.cardBack}>
+      {!compact && <p className={`${shell.eyebrow} ${styles.cardBackTitle}`}>{labels.profile}</p>}
+      <dl className={styles.cardStats}>
+        {player.detailedPosition ? (
+          <TextStat
+            label={labels.detail.position}
+            value={player.detailedPosition}
+          />
+        ) : null}
+        <Stat label={labels.detail.age} value={player.age ?? null} />
+        <Stat label={labels.detail.height} value={player.heightInCm ?? null} />
+        {player.foot ? (
+          <TextStat label={labels.detail.foot} value={player.foot} />
+        ) : null}
+        {player.marketValueInEur ? (
+          <TextStat
+            label={labels.detail.marketValue}
+            value={labels.formatMoney(player.marketValueInEur)}
+          />
+        ) : null}
+      </dl>
+    </div>
+  ) : null;
+
+  if (compact) {
+    const photo = player.id === BATRAKOV_ID ? BATRAKOV_PORTRAIT : player.photo ? apiUrl(player.photo) : null;
+    return (
+      <article className={gs.rosterCard}>
+        <div className={gs.rosterIdentity}>
+          {photo ? (
+            <Image src={photo} alt="" width={96} height={96} sizes="64px"
+              unoptimized={player.id === BATRAKOV_ID || !isLocalUpload(player.photo)} />
+          ) : <span className={gs.rosterPlaceholder} aria-hidden="true">{player.shirtNumber ?? "—"}</span>}
+          <div>
+            {player.shirtNumber !== null && <span className={gs.rosterNumber}>{player.shirtNumber}</span>}
+            <h4>{player.name}</h4>
+          </div>
+        </div>
+        {details ? (
+          <details className={gs.rosterDetails}>
+            <summary>{hasStats ? labels.seasonStats : labels.profile}</summary>
+            {details}
+          </details>
+        ) : null}
+      </article>
+    );
+  }
 
   return (
     <article className={styles.card} tabIndex={0}>
@@ -264,46 +369,7 @@ function PlayerCard({
             katmanda ZATEN elimizde (Transfermarkt seti: yaş, boy, ayak,
             piyasa değeri, ayrıntılı mevki). Rakamları uydurmak yerine
             gerçekten bildiğimiz şeyi göstermek. */}
-        {hasStats && player.season ? (
-          <div className={styles.cardBack}>
-            <p className={`${shell.eyebrow} ${styles.cardBackTitle}`}>
-              {labels.seasonStats}
-            </p>
-            <dl className={styles.cardStats}>
-              <Stat label={labels.stat.appearances} value={player.season.appearances} />
-              <Stat label={labels.stat.minutes} value={player.season.minutes} />
-              <Stat label={labels.stat.goals} value={player.season.goals} />
-              <Stat label={labels.stat.assists} value={player.season.assists} />
-              <Stat label={labels.stat.yellow} value={player.season.yellowCards} />
-              <Stat label={labels.stat.red} value={player.season.redCards} />
-            </dl>
-          </div>
-        ) : hasProfile(player) ? (
-          <div className={styles.cardBack}>
-            <p className={`${shell.eyebrow} ${styles.cardBackTitle}`}>
-              {labels.profile}
-            </p>
-            <dl className={styles.cardStats}>
-              {player.detailedPosition ? (
-                <TextStat
-                  label={labels.detail.position}
-                  value={player.detailedPosition}
-                />
-              ) : null}
-              <Stat label={labels.detail.age} value={player.age ?? null} />
-              <Stat label={labels.detail.height} value={player.heightInCm ?? null} />
-              {player.foot ? (
-                <TextStat label={labels.detail.foot} value={player.foot} />
-              ) : null}
-              {player.marketValueInEur ? (
-                <TextStat
-                  label={labels.detail.marketValue}
-                  value={labels.formatMoney(player.marketValueInEur)}
-                />
-              ) : null}
-            </dl>
-          </div>
-        ) : null}
+        {details}
       </div>
     </article>
   );

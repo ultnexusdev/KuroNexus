@@ -1,0 +1,139 @@
+.page {
+  --sp-band: clamp(2.6rem, 6vw, 5.5rem);
+  --sp-max: 82rem;
+}
+
+.page :global([id^="gs-"]) {
+  scroll-margin-top: calc(var(--sp-header) + 4rem);
+}
+
+.nav {
+  position: sticky;
+  z-index: 10;
+  top: calc(var(--sp-header) - .25rem);
+  background: var(--sport-ink);
+  border-bottom: 1px solid var(--sport-line);
+}
+
+.nav ul {
+  display: flex;
+  gap: clamp(.25rem, 2vw, 1.4rem);
+  max-width: calc(var(--sp-max) + var(--sp-gutter) * 2);
+  margin: 0 auto;
+  padding: 0 var(--sp-gutter);
+  overflow-x: auto;
+  list-style: none;
+  scrollbar-width: thin;
+}
+
+.nav a {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 .35rem;
+  border-bottom: 2px solid transparent;
+  color: var(--text-secondary);
+  font-size: .875rem;
+  font-weight: 650;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.nav a:hover, .nav a[aria-current] { color: var(--gs-brand-yellow); }
+.nav a[aria-current] { border-bottom-color: var(--gs-brand-yellow); }
+.nav a:focus-visible { outline-offset: -3px; }
+
+.news {
+  max-width: calc(var(--sp-max) + var(--sp-gutter) * 2);
+  width: 100%;
+  margin: 0 auto;
+  padding: 1.4rem var(--sp-gutter) 0;
+}
+.news h2 { margin: 0 0 .8rem; font-size: 1.12rem; }
+.news ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: .65rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.news a {
+  display: grid;
+  gap: .35rem;
+  height: 100%;
+  padding: .8rem;
+  border: 1px solid var(--sport-line);
+  border-radius: .45rem;
+  background: var(--surface);
+  color: var(--text-primary);
+  text-decoration: none;
+}
+.news a:hover { border-color: var(--gs-brand-yellow); }
+.news summary { min-height: 44px; padding-block: .7rem; color: var(--gs-brand-yellow); cursor: pointer; }
+.news time { color: var(--text-secondary); font-size: .78rem; }
+
+.transfer {
+  display: flex;
+  gap: clamp(1rem, 3vw, 2rem);
+  align-items: center;
+  margin-block: 0 1.5rem;
+  padding: clamp(.8rem, 2.6vw, 1.5rem);
+  border: 1px solid var(--sport-line);
+  border-left: 3px solid var(--gs-brand-red);
+  border-radius: .65rem;
+  background: linear-gradient(115deg, color-mix(in srgb, var(--gs-brand-red) 18%, var(--surface)), var(--surface) 62%);
+}
+.transfer p { margin: 0; }
+.transfer h3 { margin: .25rem 0; font: 750 clamp(1.25rem, 3vw, 2rem)/1.12 var(--font-petrona), Georgia, serif; }
+.transferLinks { display: flex; flex-wrap: wrap; gap: 0 .85rem; }
+.transfer a { display: inline-flex; min-height: 44px; align-items: center; color: var(--gs-brand-yellow); }
+.transferPhoto { flex: 0 0 clamp(4.75rem, 13vw, 8rem); aspect-ratio: 1; overflow: hidden; border-radius: .45rem; background: var(--sport-ink); }
+.transferPhoto img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.transferPhoto > span { display: grid; height: 100%; place-items: center; color: var(--gs-brand-yellow); font-size: 2.25rem; }
+
+.rosterSearch { display: grid; gap: .35rem; max-width: 26rem; margin-bottom: 1rem; }
+.rosterSearch label { color: var(--text-secondary); font-size: .9rem; }
+.rosterSearch input { min-height: 44px; width: 100%; border: 1px solid var(--sport-line); border-radius: .35rem; background: var(--surface); color: var(--text-primary); padding: 0 .7rem; font: inherit; }
+.rosterGroup h3 { display: flex; align-items: center; gap: .55rem; margin: 1.2rem 0 .6rem; font-size: 1rem; }
+.rosterGroup h3 span { color: var(--gs-brand-yellow); font-variant-numeric: tabular-nums; }
+.rosterGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr)); align-items: start; gap: .55rem; margin: 0; padding: 0; list-style: none; }
+.rosterCard { border: 1px solid var(--sport-line); border-radius: .5rem; background: var(--surface); }
+.rosterIdentity { display: flex; align-items: center; gap: .7rem; padding: .65rem; min-height: 5rem; }
+.rosterIdentity img, .rosterPlaceholder { flex: 0 0 3.25rem; width: 3.25rem; height: 3.25rem; border-radius: .35rem; object-fit: cover; object-position: top; background: var(--sport-ink); }
+.rosterPlaceholder { display: grid; place-items: center; color: var(--gs-brand-yellow); font-family: var(--font-bebas), sans-serif; font-size: 1.4rem; }
+.rosterIdentity h4 { margin: 0; font-size: .96rem; line-height: 1.25; overflow-wrap: anywhere; }
+.rosterNumber { color: var(--gs-brand-yellow); font-weight: 700; font-size: .85rem; }
+.rosterDetails { padding-inline: .65rem; border-top: 1px solid var(--sport-line); }
+.rosterDetails summary { min-height: 44px; padding-block: .65rem; color: var(--text-secondary); cursor: pointer; font-size: .875rem; }
+.rosterProfile { padding-bottom: .65rem; }
+
+.historyHead {
+  width: 100%;
+  max-width: calc(var(--sp-max) + var(--sp-gutter) * 2);
+  margin: 0 auto;
+  padding: var(--sp-band) var(--sp-gutter) 1.25rem;
+  border-top: 1px solid var(--sport-line);
+}
+.historyHead h2 { margin: 0 0 .75rem; }
+.historyHead ul { display: flex; flex-wrap: wrap; gap: .45rem; padding: 0; margin: 0; list-style: none; }
+.historyHead a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: .75rem;
+  border: 1px solid var(--sport-line);
+  border-radius: .35rem;
+  color: var(--gs-brand-yellow);
+  text-decoration: none;
+}
+.historyHead a:hover { border-color: var(--gs-brand-yellow); }
+.page .era { position: relative; width: 100%; max-width: calc(var(--sp-max) + var(--sp-gutter) * 2); margin: 0 auto; }
+.eraArt { position: relative; margin: 0; max-width: 38rem; }
+.eraArt img { width: 100%; height: auto; max-height: 24rem; object-fit: contain; object-position: left; }
+.eraArt figcaption { color: var(--text-secondary); font-size: .85rem; }
+@media (min-width: 1000px) {
+  .page .era { padding-right: min(40vw, 36rem); }
+  .eraArt { position: absolute; right: var(--sp-gutter); top: var(--sp-band); width: min(29vw, 27rem); }
+  .eraArt img { object-position: top; }
+}

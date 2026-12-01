@@ -613,3 +613,58 @@
     transition: none !important;
   }
 }
+
+.galatasarayFixtures { mask-image: none; gap: .6rem; padding-inline: 0; }
+.galatasarayFixtures .fixture {
+  width: clamp(10.25rem, 23vw, 15rem);
+  border-radius: .55rem;
+  padding: .85rem;
+}
+.galatasarayFixtures .fixtureFoeName { overflow-wrap: break-word; }
+.galatasarayStandings .curve { margin-bottom: 1rem; }
+
+.standingsSummary {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .38rem 1rem;
+  padding: .9rem 1rem;
+  margin-block: 0 1.25rem;
+  background: color-mix(in srgb, var(--gs-brand-yellow) 9%, var(--surface));
+  border-left: 3px solid var(--gs-brand-yellow);
+}
+.standingsSummary span { color: var(--gs-brand-yellow); font-weight: 700; }
+.standingsSummary small { color: var(--text-secondary); }
+.standingsToggle { display: none; }
+
+@media (max-width: 720px) {
+  .galatasarayStandings .standingsToggle {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    min-height: 44px;
+    color: var(--text-primary);
+    cursor: pointer;
+  }
+  .standingsToggle input { accent-color: var(--gs-brand-yellow); }
+  .galatasarayStandings:not(:has(.standingsToggle input:checked)) .tableWrap {
+    width: 100%;
+    margin-inline: auto;
+  }
+  .galatasarayStandings:not(:has(.standingsToggle input:checked)) .table {
+    min-width: 0;
+    table-layout: auto;
+  }
+  .galatasarayStandings:not(:has(.standingsToggle input:checked)) .table :is(th, td):nth-child(n+3):nth-child(-n+8) {
+    display: none;
+  }
+  .galatasarayStandings:not(:has(.standingsToggle input:checked)) .table .colTeam {
+    position: static;
+    width: auto;
+  }
+  .galatasarayStandings:not(:has(.standingsToggle input:checked)) .table tbody th.colTeam { display: table-cell; }
+  .galatasarayStandings:not(:has(.standingsToggle input:checked)) .rowCrest {
+    vertical-align: middle;
+    margin-right: .3rem;
+  }
+}

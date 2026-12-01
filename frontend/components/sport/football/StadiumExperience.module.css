@@ -175,3 +175,31 @@
     height: auto;
   }
 }
+
+.gallery .stage {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .65rem;
+  max-width: calc(var(--sp-max) + var(--sp-gutter) * 2);
+  height: auto;
+  margin: 0 auto;
+  padding-inline: var(--sp-gutter);
+}
+.gallery .scene {
+  position: relative;
+  top: auto;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid var(--sport-line);
+  border-radius: .6rem;
+}
+.gallery .scene:first-child { grid-column: 1 / -1; aspect-ratio: 2.3 / 1; }
+.gallery .frame { height: 100%; }
+.gallery .photo { animation: none; transform: none; filter: none; }
+.gallery .grade { opacity: .25; }
+@media (max-width: 700px) {
+  .gallery .stage { grid-template-columns: minmax(0, 1fr); }
+  .gallery .scene:first-child { aspect-ratio: 16 / 9; }
+}

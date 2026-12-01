@@ -9,6 +9,8 @@ import { SquadBoard } from "./SquadBoard";
 import { StadiumExperience } from "./StadiumExperience";
 import shell from "@/app/[locale]/spor/layout.module.css";
 import styles from "./LiveSeason.module.css";
+import gs from "./Galatasaray.module.css";
+import { GalatasarayNav } from "./GalatasarayNav";
 
 /**
  * Sayfanın ÜST YARISI — yaşayan sezon.
@@ -39,6 +41,7 @@ export async function LiveSeason({
   clubMeta,
   now,
   isAdmin,
+  hasArchive = false,
 }: {
   /**
    * Sayfa tarafında `await` EDİLMEDEN başlatılıp buraya veriliyor (arşiv
@@ -55,7 +58,9 @@ export async function LiveSeason({
   isAdmin: boolean;
   /** Sunucunun render anı — geri sayım ve maç günü kipi bununla hesaplanıyor */
   now: number;
+  hasArchive?: boolean;
 }) {
+  const galatasaray = clubSlug.toLowerCase() === "galatasaray";
   const overview = await overviewPromise.catch(() => null);
   const hasLive = Boolean(
     overview &&
@@ -110,14 +115,30 @@ export async function LiveSeason({
   });
   const numberFormat = new Intl.NumberFormat(locale);
 
+  const articles = galatasaray ? overview.news.map((item) => (
+    <li key={item.link}>
+      <a href={item.link} target="_blank" rel="noopener noreferrer">
+        {item.publishedAt && Number.isFinite(Date.parse(item.publishedAt)) ? (
+          <time dateTime={item.publishedAt}>{dayFormat.format(new Date(item.publishedAt))}</time>
+        ) : null}
+        <span>{item.title}</span>
+      </a>
+    </li>
+  )) : [];
+
   return (
     <>
       <MatchdayHero
         overview={overview}
+        galatasaray={galatasaray}
         clubKey={clubKey}
         now={now}
         labels={{
           league: t("live.league"),
+          matchCenter: t("galatasaray.matchCenter"),
+          scheduledMatch: t("galatasaray.scheduledMatch"),
+          resultPending: t("galatasaray.resultPending"),
+          formatDay: (iso) => dayFormat.format(new Date(iso)),
           clubFallback: clubName,
           lastMatch: t("live.lastMatch"),
           nextMatch: t("live.nextMatch"),
@@ -145,13 +166,38 @@ export async function LiveSeason({
 
       {/* Hero ile veri yarısı arasındaki geçiş bandı. Kaynağı kulübün RESMÎ
           RSS beslemesi — üçüncü taraf haber sitesi değil. */}
-      <NewsTicker news={overview.news} label={t("live.newsLabel")} />
+      {galatasaray ? (
+        <>
+          <GalatasarayNav label={t("galatasaray.navigation")} items={[
+            { id: "gs-mac-merkezi", label: t("galatasaray.matchCenter") },
+            ...(overview.fixtures.length ? [{ id: "gs-fikstur", label: t("live.fixtures") }] : []),
+            ...(overview.standings ? [{ id: "gs-puan", label: t("live.standings") }] : []),
+            { id: "gs-kadro", label: t("live.squad.squad") },
+            ...(hasArchive ? [{ id: "gs-tarih", label: t("galatasaray.history") }] : []),
+          ]} />
+          {overview.news.length > 0 ? (
+            <section className={gs.news}>
+              <h2>{t("galatasaray.news")}</h2>
+              <ul>{articles.slice(0, 3)}</ul>
+              {articles.length > 3 ? (
+                <details>
+                  <summary>{t("galatasaray.moreNews")}</summary>
+                  <ul>{articles.slice(3)}</ul>
+                </details>
+              ) : null}
+            </section>
+          ) : null}
+        </>
+      ) : <NewsTicker news={overview.news} label={t("live.newsLabel")} />}
 
       <SeasonBoard
         overview={overview}
+        galatasaray={galatasaray}
         clubKey={clubKey}
         labels={{
           fixtures: t("live.fixtures"),
+          fullColumns: t("galatasaray.fullColumns"),
+          pointsLabel: t("galatasaray.points"),
           scrollHint: t("live.scrollHint"),
           homeShort: t("live.homeShort"),
           awayShort: t("live.awayShort"),
@@ -221,6 +267,13 @@ export async function LiveSeason({
 
       <SquadBoard
         squad={overview.squad}
+        galatasaray={galatasaray ? {
+          search: t("galatasaray.playerSearch"),
+          empty: t("galatasaray.noPlayers"),
+          transfer: t("galatasaray.transfer"),
+          announcement: t("galatasaray.announcement"),
+          clubProfile: t("galatasaray.clubProfile"),
+        } : undefined}
         unavailableReason={
           overview.capabilities.playerSeasonStats
             ? null
@@ -271,6 +324,7 @@ export async function LiveSeason({
       {overview.club ? (
         <StadiumExperience
           club={overview.club}
+          gallery={galatasaray}
           curatorScenes={overview.curatorImages.stadium}
           labels={{
             eyebrow: t("live.stadium.eyebrow"),

@@ -12,6 +12,7 @@ import {
 import { Reveal } from "@/components/sport/Reveal";
 import shell from "@/app/[locale]/spor/layout.module.css";
 import styles from "./SeasonBoard.module.css";
+import { FixtureRail } from "./FixtureRail";
 
 /**
  * Sezon panosu — fikstür, puan durumu, sıralama eğrisi, istatistik, golcüler.
@@ -32,16 +33,20 @@ export function SeasonBoard({
   overview,
   clubKey,
   labels,
+  galatasaray = false,
 }: {
   overview: ClubLiveOverview;
   clubKey: string;
   labels: BoardLabels;
+  galatasaray?: boolean;
 }) {
   return (
     <>
       {overview.fixtures.length > 0 ? (
         <FixtureTimeline
           fixtures={overview.fixtures}
+          nextMatchId={overview.nextMatch?.id}
+          galatasaray={galatasaray}
           clubKey={clubKey}
           labels={labels}
         />
@@ -54,6 +59,7 @@ export function SeasonBoard({
       {overview.standings ? (
         <StandingsSection
           standings={overview.standings}
+          galatasaray={galatasaray}
           history={overview.positionHistory}
           clubKey={clubKey}
           labels={labels}
@@ -73,10 +79,14 @@ export function SeasonBoard({
 
 function FixtureTimeline({
   fixtures,
+  nextMatchId,
+  galatasaray,
   clubKey,
   labels,
 }: {
   fixtures: LiveMatch[];
+  nextMatchId?: string;
+  galatasaray: boolean;
   clubKey: string;
   labels: BoardLabels;
 }) {
@@ -85,84 +95,90 @@ function FixtureTimeline({
   // başına değil BUGÜNE bakarak başlıyor.
   const currentIndex = fixtures.findIndex((m) => m.status !== "FINISHED");
 
+  const nextIndex = fixtures.findIndex((match) => match.id === nextMatchId);
+  const anchorIndex = Math.max(0, (nextIndex >= 0 ? nextIndex : currentIndex >= 0 ? currentIndex : fixtures.length) - 1);
+  const cards = fixtures.map((match, index) => {
+    const result = resultOf(match, clubKey);
+    const foe = opponentOf(match, clubKey);
+    const home = isHomeGame(match, clubKey);
+
+    return (
+      <li
+        key={match.id}
+        className={styles.fixture}
+        data-result={result ?? undefined}
+        data-current={index === currentIndex ? "" : undefined}
+      >
+        <p className={`${shell.data} ${styles.fixtureRound}`}>
+          {match.round ?? match.competition}
+        </p>
+
+        <p className={styles.fixtureFoe}>
+          <span className={styles.venueFlag} aria-hidden="true">
+            {home ? labels.homeShort : labels.awayShort}
+          </span>
+          {foe.crest ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={apiUrl(foe.crest)}
+              alt=""
+              className={styles.fixtureCrest}
+              loading="lazy"
+              decoding="async"
+            />
+          ) : null}
+          <span className={styles.fixtureFoeName}>{foe.name}</span>
+        </p>
+
+        {match.status === "FINISHED" &&
+        match.homeGoals !== null &&
+        match.awayGoals !== null ? (
+          <p className={`${shell.figure} ${styles.fixtureScore}`}>
+            {home ? match.homeGoals : match.awayGoals}
+            <span className={styles.fixtureDash}>–</span>
+            {home ? match.awayGoals : match.homeGoals}
+          </p>
+        ) : (
+          <p className={styles.fixtureWhen}>
+            {/* Üç kademe, hepsi GERÇEK veri:
+                1. saat açıklandıysa gün + saat
+                2. yalnızca gün belliyse gün (sezonun çoğu böyle)
+                3. ikisi de yoksa açıkça "saat yok" — uydurma tarih yok */}
+            {match.kickoffAt ? (
+              <time dateTime={match.kickoffAt}>
+                {labels.formatShort(match.kickoffAt)}
+              </time>
+            ) : match.kickoffDate ? (
+              <time dateTime={match.kickoffDate}>
+                {labels.formatDay(match.kickoffDate)}
+              </time>
+            ) : (
+              <span className={styles.tba}>{labels.tba}</span>
+            )}
+          </p>
+        )}
+
+        {match.venue ? (
+          <p className={`${shell.data} ${styles.fixtureVenue}`}>
+            {match.venue}
+          </p>
+        ) : null}
+      </li>
+    );
+  });
+
   return (
     <Reveal as="section" className={styles.section}>
       <header className={styles.head}>
-        <h2 className={`${shell.display} ${shell.title}`}>{labels.fixtures}</h2>
+        <h2 id={galatasaray ? "gs-fikstur" : undefined} className={`${shell.display} ${shell.title}`}>{labels.fixtures}</h2>
         <p className={`${shell.data} ${styles.hint}`}>{labels.scrollHint}</p>
       </header>
 
-      <ol className={styles.timeline}>
-        {fixtures.map((match, index) => {
-          const result = resultOf(match, clubKey);
-          const foe = opponentOf(match, clubKey);
-          const home = isHomeGame(match, clubKey);
-
-          return (
-            <li
-              key={match.id}
-              className={styles.fixture}
-              data-result={result ?? undefined}
-              data-current={index === currentIndex ? "" : undefined}
-            >
-              <p className={`${shell.data} ${styles.fixtureRound}`}>
-                {match.round ?? match.competition}
-              </p>
-
-              <p className={styles.fixtureFoe}>
-                <span className={styles.venueFlag} aria-hidden="true">
-                  {home ? labels.homeShort : labels.awayShort}
-                </span>
-                {foe.crest ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    src={apiUrl(foe.crest)}
-                    alt=""
-                    className={styles.fixtureCrest}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                ) : null}
-                <span className={styles.fixtureFoeName}>{foe.name}</span>
-              </p>
-
-              {match.status === "FINISHED" &&
-              match.homeGoals !== null &&
-              match.awayGoals !== null ? (
-                <p className={`${shell.figure} ${styles.fixtureScore}`}>
-                  {home ? match.homeGoals : match.awayGoals}
-                  <span className={styles.fixtureDash}>–</span>
-                  {home ? match.awayGoals : match.homeGoals}
-                </p>
-              ) : (
-                <p className={styles.fixtureWhen}>
-                  {/* Üç kademe, hepsi GERÇEK veri:
-                      1. saat açıklandıysa gün + saat
-                      2. yalnızca gün belliyse gün (sezonun çoğu böyle)
-                      3. ikisi de yoksa açıkça "saat yok" — uydurma tarih yok */}
-                  {match.kickoffAt ? (
-                    <time dateTime={match.kickoffAt}>
-                      {labels.formatShort(match.kickoffAt)}
-                    </time>
-                  ) : match.kickoffDate ? (
-                    <time dateTime={match.kickoffDate}>
-                      {labels.formatDay(match.kickoffDate)}
-                    </time>
-                  ) : (
-                    <span className={styles.tba}>{labels.tba}</span>
-                  )}
-                </p>
-              )}
-
-              {match.venue ? (
-                <p className={`${shell.data} ${styles.fixtureVenue}`}>
-                  {match.venue}
-                </p>
-              ) : null}
-            </li>
-          );
-        })}
-      </ol>
+      {galatasaray ? (
+        <FixtureRail className={`${styles.timeline} ${styles.galatasarayFixtures}`} anchorIndex={anchorIndex} label={labels.fixtures}>
+          {cards}
+        </FixtureRail>
+      ) : <ol className={styles.timeline}>{cards}</ol>}
     </Reveal>
   );
 }
@@ -236,25 +252,36 @@ function SeasonStats({
 
 function StandingsSection({
   standings,
+  galatasaray,
   history,
   clubKey,
   labels,
 }: {
   standings: LiveStandings;
+  galatasaray: boolean;
   history: PositionPoint[];
   clubKey: string;
   labels: BoardLabels;
 }) {
+  const clubRow = standings.rows.find((row) => row.team.key === clubKey);
   return (
-    <Reveal as="section" className={styles.section}>
+    <Reveal as="section" className={galatasaray ? `${styles.section} ${styles.galatasarayStandings}` : styles.section}>
       <header className={styles.head}>
-        <h2 className={`${shell.display} ${shell.title}`}>{labels.standings}</h2>
-        {standings.updateNote ? (
+        <h2 id={galatasaray ? "gs-puan" : undefined} className={`${shell.display} ${shell.title}`}>{labels.standings}</h2>
+        {standings.updateNote && !galatasaray ? (
           <p className={`${shell.data} ${styles.hint}`}>
             {labels.updated}: {standings.updateNote}
           </p>
         ) : null}
       </header>
+
+      {galatasaray && clubRow ? (
+        <div className={styles.standingsSummary}>
+          <strong>{clubRow.team.name}</strong>
+          <span>{labels.col.rank} {clubRow.position} · {clubRow.points} {labels.pointsLabel}</span>
+          {standings.updateNote ? <small>{labels.updated}: {standings.updateNote}</small> : null}
+        </div>
+      ) : null}
 
       {/* Sıralama eğrisi — en az üç hafta oynanmadan çizilmiyor. İki noktalı
           bir "eğri" bilgi vermez, yalnızca grafik gibi görünür. */}
@@ -262,6 +289,12 @@ function StandingsSection({
         <PositionCurve history={history} labels={labels} />
       ) : null}
 
+      {galatasaray ? (
+        <label className={styles.standingsToggle}>
+          <input type="checkbox" />
+          {labels.fullColumns}
+        </label>
+      ) : null}
       <div className={styles.tableWrap}>
         <table className={styles.table}>
           <caption className={styles.srOnly}>
@@ -443,6 +476,8 @@ function Scorers({
 
 export interface BoardLabels {
   fixtures: string;
+  fullColumns?: string;
+  pointsLabel?: string;
   scrollHint: string;
   homeShort: string;
   awayShort: string;

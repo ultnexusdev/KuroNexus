@@ -1,9 +1,10 @@
+import Image from "next/image";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/lib/i18n/navigation";
 import { fetchClub, pick, type FootballEra } from "@/lib/api/sport-archive";
-import { apiUrl } from "@/lib/api/client";
+import { apiUrl, isLocalUpload } from "@/lib/api/client";
 import { fetchClubLive } from "@/lib/api/football-live";
 import { readIsAdmin } from "@/lib/auth/session";
 import { sportHref } from "@/lib/sport/routes";
@@ -12,6 +13,7 @@ import { Reveal } from "@/components/sport/Reveal";
 import { LiveSeason } from "@/components/sport/football/LiveSeason";
 import shell from "../../layout.module.css";
 import styles from "./page.module.css";
+import gs from "@/components/sport/football/Galatasaray.module.css";
 
 export const dynamic = "force-dynamic";
 
@@ -28,6 +30,7 @@ export async function generateMetadata({
       pick(locale, club.taglineTr, club.taglineEn) || undefined;
     // Kart karesi: kapak, yoksa arma
     const cover = club.coverImage ?? club.crestImage;
+    const image = clubSlug.toLowerCase() === "galatasaray" ? "/sport/galatasaray/match-night.webp" : cover ? apiUrl(cover) : null;
     return {
       title,
       description,
@@ -36,7 +39,7 @@ export async function generateMetadata({
         description,
         locale,
         path: sportHref.club(clubSlug),
-        ...(cover ? { image: apiUrl(cover) } : {}),
+        ...(image ? { image } : {}),
       }),
     };
   } catch {
@@ -115,9 +118,11 @@ export default async function ClubWorldPage({
   ].filter((value): value is string => Boolean(value));
 
   const intro = pick(locale, club.narrativeTr, club.narrativeEn);
+  const galatasaray = clubSlug.toLowerCase() === "galatasaray";
+  const hasArchive = Boolean(intro || eras.length || quotes.length);
 
   return (
-    <div className={styles.page} data-club={clubSlug.toLowerCase()}>
+    <div className={galatasaray ? `${styles.page} ${gs.page}` : styles.page} data-club={clubSlug.toLowerCase()}>
       <nav className={shell.crumb} aria-label="breadcrumb">
         <Link href={sportHref.root()}>{t("backToSport")}</Link>
         <span className={shell.sep}>/</span>
@@ -157,6 +162,7 @@ export default async function ClubWorldPage({
         clubSlug={clubSlug}
         clubName={club.name}
         clubMeta={meta}
+        hasArchive={hasArchive}
         now={now}
       />
 
@@ -165,6 +171,17 @@ export default async function ClubWorldPage({
           (gerekçesi orada yazılı — iki `<h1>` ölçümle bulunmuş bir hataydı).
           Buradaki blok küratörün açılış metni; kendi başlığını taşımıyor,
           çünkü altındaki dönem omurgası zaten `<h2>` başlıklarla ilerliyor. */}
+      {galatasaray && hasArchive ? (
+        <header className={gs.historyHead}>
+          <h2 id="gs-tarih" className={`${shell.display} ${shell.title}`}>{t("galatasaray.history")}</h2>
+          {eras.length > 0 ? (
+            <ul>
+              {eras.map((era) => <li key={era.id}><a href={`#${era.slug}`}>{eraRange(era)} · {pick(locale, era.titleTr, era.titleEn)}</a></li>)}
+            </ul>
+          ) : null}
+        </header>
+      ) : null}
+
       {intro ? (
         <section className={styles.introBlock}>
           <p className={`${shell.prose} ${styles.intro}`}>{intro}</p>
@@ -178,13 +195,23 @@ export default async function ClubWorldPage({
             const narrative = pick(locale, era.narrativeTr, era.narrativeEn);
             const context = pick(locale, era.contextTr, era.contextEn);
             const personal = pick(locale, era.personalNoteTr, era.personalNoteEn);
+            const publishedNote = personal && (!galatasaray || !/^\[(?:taslak|draft)\b/i.test(personal.trim())) ? personal : null;
+            const art = galatasaray ? era.images.find((image) => image.slot === "HERO") ?? era.images[0] : undefined;
+            const illustratedMoment = galatasaray && !art ? era.moments.find((moment) => moment.imageUrl) : null;
+            const artUrl = art?.url ?? illustratedMoment?.imageUrl;
+            const caption = art
+              ? pick(locale, art.captionTr, art.captionEn)
+              : illustratedMoment ? pick(locale, illustratedMoment.captionTr, illustratedMoment.captionEn)
+                || pick(locale, illustratedMoment.titleTr, illustratedMoment.titleEn) : null;
+            const sourceNote = art?.sourceNote;
+            const artAlt = art ? pick(locale, art.altTr, art.altEn) : null;
             const subtitle = pick(locale, era.subtitleTr, era.subtitleEn);
 
             return (
               <Reveal
                 as="section"
                 key={era.id}
-                className={styles.era}
+                className={galatasaray ? `${styles.era} ${gs.era}` : styles.era}
                 delay={index === 0 ? 0 : 40}
               >
                 {/* Çapa: /spor/futbol/galatasaray#avrupaya-acilan-kapi
@@ -217,6 +244,14 @@ export default async function ClubWorldPage({
                 </h2>
                 {subtitle ? (
                   <p className={styles.eraSubtitle}>{subtitle}</p>
+                ) : null}
+
+                {artUrl ? (
+                  <figure className={gs.eraArt}>
+                    <Image src={apiUrl(artUrl)} alt={artAlt ?? ""}
+                      width={640} height={480} sizes="430px" unoptimized={!isLocalUpload(artUrl)} />
+                    {caption || sourceNote ? <figcaption>{[caption, sourceNote].filter(Boolean).join(" · ")}</figcaption> : null}
+                  </figure>
                 ) : null}
 
                 {narrative ? <p className={shell.prose}>{narrative}</p> : null}
@@ -311,9 +346,9 @@ export default async function ClubWorldPage({
                 ) : null}
 
                 {/* Küratörün sesi — dönemin en sessiz, en kişisel parçası */}
-                {personal ? (
+                {publishedNote ? (
                   <blockquote className={styles.personal}>
-                    <p>{personal}</p>
+                    <p>{publishedNote}</p>
                   </blockquote>
                 ) : null}
               </Reveal>

@@ -2242,6 +2242,22 @@
     "counter": "{index} / {total}"
   },
   "sportArchive": {
+    "galatasaray": {
+      "navigation": "Galatasaray sections",
+      "scheduledMatch": "Scheduled fixture",
+      "resultPending": "Result has not reached the data source yet",
+      "matchCenter": "Match centre",
+      "history": "Club archive",
+      "moreNews": "More club news",
+      "news": "Club news",
+      "fullColumns": "Show all statistics columns",
+      "points": "pts",
+      "playerSearch": "Player name or shirt number",
+      "noPlayers": "No players match your search.",
+      "transfer": "Transfer spotlight",
+      "clubProfile": "Club profile",
+      "announcement": "Read the public disclosure"
+    },
     "eyebrow": "Hall {num} · Sport",
     "lede": "A personal archive of games, legends, rivalry and speed.",
     "enter": "Enter",

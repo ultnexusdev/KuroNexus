@@ -2242,6 +2242,22 @@
     "counter": "{index} / {total}"
   },
   "sportArchive": {
+    "galatasaray": {
+      "navigation": "Galatasaray bölümleri",
+      "scheduledMatch": "Fikstürdeki maç",
+      "resultPending": "Sonuç henüz veri kaynağına işlenmedi",
+      "matchCenter": "Maç merkezi",
+      "history": "Kulüp arşivi",
+      "moreNews": "Diğer haberler",
+      "news": "Kulüpten haberler",
+      "fullColumns": "Tüm istatistik sütunlarını göster",
+      "points": "puan",
+      "playerSearch": "Oyuncu adı veya forma numarası",
+      "noPlayers": "Aramana uygun oyuncu bulunamadı.",
+      "transfer": "Transfer dosyası",
+      "clubProfile": "Kulüp profili",
+      "announcement": "KAP açıklamasını oku"
+    },
     "eyebrow": "Salon {num} · Spor",
     "lede": "Oyunların, efsanelerin, rekabetin ve hızın kişisel arşivi.",
     "enter": "Gir",
